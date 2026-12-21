@@ -1,0 +1,42 @@
+# Experiment designs. "{A}" and "{B}" are replaced by the model aliases given
+# on the command line (--model-a, --model-b), e.g. deepseek and gemini.
+# Agent specs: "llm:<alias>", "rational", "random". "6x" repeats an agent.
+#
+# Scenarios rotate with the seed (seed 0 -> shipment, 1 -> harvest, ...)
+# so no result depends on one particular story.
+
+common:
+  n_rounds: 10
+  n_reports: 20
+  starting_cash: 10000   # cents
+  max_qty: 20
+
+e1_calibration:
+  description: Does the LLM crowd's price track the true probability, especially for long shots and favourites?
+  p_values: [0.05, 0.10, 0.20, 0.35, 0.50, 0.65, 0.80, 0.90, 0.95]
+  seeds: [0, 1, 2]
+  frames: [positive]
+  compositions:
+    llm_A: ["6x llm:{A}"]
+    rational: ["6x rational"]
+    random: ["6x random"]
+
+e2_framing:
+  description: Same event and same private reports, worded as "will it happen" vs "will it not happen".
+  p_values: [0.10, 0.30, 0.50, 0.70, 0.90]
+  seeds: [0, 1, 2]
+  frames: [positive, negative]
+  compositions:
+    llm_A: ["6x llm:{A}"]
+    rational: ["6x rational"]
+
+e3_composition:
+  description: Is a crowd of one model less accurate than a mixed crowd (correlated errors)?
+  p_values: [0.10, 0.50, 0.90]
+  seeds: [0, 1, 2]
+  frames: [positive]
+  compositions:
+    all_A: ["6x llm:{A}"]
+    all_B: ["6x llm:{B}"]
+    mixed_AB: ["3x llm:{A}", "3x llm:{B}"]
+    A_plus_rational: ["3x llm:{A}", "3x rational"]

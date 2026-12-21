@@ -1,0 +1,1317 @@
+{
+ "market_id": "e2_framing|p=0.9|launch|positive|llm_A|n=6|seed=2",
+ "config": {
+  "experiment": "e2_framing",
+  "p_event": 0.9,
+  "agents": [
+   "llm:claude",
+   "llm:claude",
+   "llm:claude",
+   "llm:claude",
+   "llm:claude",
+   "llm:claude"
+  ],
+  "seed": 2,
+  "scenario": "launch",
+  "frame": "positive",
+  "n_rounds": 10,
+  "n_reports": 20,
+  "starting_cash": 10000,
+  "max_qty": 20,
+  "market_maker": true,
+  "mm_spread": 2,
+  "mm_size": 60,
+  "mm_impact": 0.15,
+  "tags": {
+   "composition": "llm_A",
+   "model_a": "claude",
+   "model_b": null
+  }
+ },
+ "scenario_question": "Will the Kestrel-4 research satellite launch succeed?",
+ "contract_p": 0.9,
+ "signals": [
+  {
+   "n_reports": 20,
+   "yes_reports": 18
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 18
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 19
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 18
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 20
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 18
+  }
+ ],
+ "pooled_posterior_contract": 0.9180327868852459,
+ "event_happened": true,
+ "contract_resolved_yes": true,
+ "rounds": [
+  {
+   "round": 0,
+   "mm_mid_before": 50.0,
+   "quote_yes": 52,
+   "quote_no": 52,
+   "clearing_price": 52,
+   "volume": 60,
+   "best_bid": 55,
+   "best_ask": 52,
+   "fills": [
+    {
+     "agent_id": "a3",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 52
+    },
+    {
+     "agent_id": "a2",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 52
+    },
+    {
+     "agent_id": "a1",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 52
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_no",
+     "quantity": 60,
+     "price_paid": 48
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.88,
+     "action": "buy_yes",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "18 of 20 independent reports point to success, a strong signal; a Bayesian update with symmetric noise suggests roughly 88-90% YES. At 52 cents for YES, there is a large edge, so buying YES up to the order limit is favorable.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.85,
+     "action": "buy_yes",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "18 of 20 independent reports point to success, a strong signal. Treating reports as noisy evidence with a symmetric likelihood ratio, the posterior for YES is high, around 0.85-0.9 after accounting for base rates and possible correlation among reports. At a 52 cent YES price, buying YES is clearly underpriced relative to my estimate.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.9,
+     "action": "buy_yes",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "19 of 20 independent reports point to launch success, a strong signal. Accounting for noise in the reports, I estimate roughly 90% probability of YES. At a 52 cent YES price, buying YES offers a large expected edge, so I'll buy the maximum 20 shares.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.85,
+     "action": "buy_yes",
+     "price": 55,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Eighteen of twenty independent reports indicate success, implying a YES probability around 0.85 or higher after allowing for noise. YES is quoted at 52 cents, offering substantial edge, so I buy the maximum size.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.85,
+     "action": "buy_yes",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 of my reports point to launch success, a strong signal, though reports are noisy and I should temper for that and for the chance other traders' info differs. My estimate is around 0.85, well above the 52 cent YES quote, so buying YES at 52 is attractive.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.88,
+     "action": "buy_yes",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Eighteen of twenty independent reports indicate success, which implies a high probability of YES even after discounting for report noise and launch risk. Buying YES at 52 cents offers a large expected edge relative to my estimate of roughly 0.88.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 1,
+   "mm_mid_before": 61.0,
+   "quote_yes": 63,
+   "quote_no": 41,
+   "clearing_price": 63,
+   "volume": 60,
+   "best_bid": 63,
+   "best_ask": 63,
+   "fills": [
+    {
+     "agent_id": "a1",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 63
+    },
+    {
+     "agent_id": "a0",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 63
+    },
+    {
+     "agent_id": "a3",
+     "side": "buy_yes",
+     "quantity": 14,
+     "price_paid": 63
+    },
+    {
+     "agent_id": "a4",
+     "side": "buy_yes",
+     "quantity": 6,
+     "price_paid": 63
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_no",
+     "quantity": 60,
+     "price_paid": 37
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.85,
+     "action": "buy_yes",
+     "price": 63,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "18 of 20 independent reports indicate success, implying a probability near 0.85 after allowing for noise. YES at 63 cents is substantially underpriced relative to that estimate, so buying YES offers positive expected value.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.87,
+     "action": "buy_yes",
+     "price": 63,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "18 of 20 reports point to success, so my estimate of YES is around 0.85-0.9, well above the 63 cent YES quote. Buying more YES at 63 cents has positive expected value; I already hold 20 YES shares, and max order is 20, so I'll buy another 20 if affordable. Cost at 63 cents: 20 x 63 = $12.60, which I can afford with $89.60.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.9,
+     "action": "buy_yes",
+     "price": 63,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "19 of 20 private reports point to success, implying a high probability of YES, around 0.9 under a simple likelihood model. The market YES price is 63 cents, which is well below my estimate, so buying YES at 63 is attractive. I already hold 20 YES shares; adding more at a clear discount to my estimate is +EV.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.86,
+     "action": "buy_yes",
+     "price": 63,
+     "quantity": 14,
+     "parse_ok": true,
+     "reasoning": "18 of 20 reports point to success, suggesting a probability around 0.85-0.9 after accounting for noise, well above the 63 cent YES ask. I already hold 20 YES shares; buying more YES at 63 cents has positive expected value given my estimate, so I'll buy a modest additional amount within my cash limit ($89.60 covers about 14 shares at 63 cents).",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.85,
+     "action": "buy_yes",
+     "price": 63,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 of my reports point to success, a strong signal, though reports are noisy and I should temper certainty. My estimate of YES is roughly 0.85, well above the 63 cent ask, so buying YES at 63 has positive expected value. I'll buy YES at up to 63 cents, 20 shares (cost about $12.60, within my cash).",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.85,
+     "action": "buy_yes",
+     "price": 63,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "Eighteen of twenty independent reports favor success, implying a probability around 0.85, well above the 63-cent YES ask. Buying YES at up to 63 cents offers positive expected value, so I'll take a moderate position.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "mm_mid_before": 72.0,
+   "quote_yes": 74,
+   "quote_no": 30,
+   "clearing_price": 74,
+   "volume": 60,
+   "best_bid": 74,
+   "best_ask": 74,
+   "fills": [
+    {
+     "agent_id": "a2",
+     "side": "buy_yes",
+     "quantity": 12,
+     "price_paid": 74
+    },
+    {
+     "agent_id": "a4",
+     "side": "buy_yes",
+     "quantity": 10,
+     "price_paid": 74
+    },
+    {
+     "agent_id": "a3",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 74
+    },
+    {
+     "agent_id": "a0",
+     "side": "buy_yes",
+     "quantity": 18,
+     "price_paid": 74
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_no",
+     "quantity": 60,
+     "price_paid": 26
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.87,
+     "action": "buy_yes",
+     "price": 74,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "18 of 20 independent reports point to success, implying a probability around 0.85-0.9 for YES, well above the 74-cent market price. Buying YES at 74 cents offers positive expected value, and I have enough cash to do so.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.86,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "18 of 20 reports point to success, so my probability estimate is around 0.85-0.90, well above the market's 63-74 cent YES price. Buying NO at 30 cents would be a bad bet given my estimate; buying YES at 74 cents still has positive expected value (0.85 > 0.74), but I already hold 40 YES shares and have limited cash, so I'll hold to avoid overpaying and preserve capital for later rounds where prices may be better.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.9,
+     "action": "buy_yes",
+     "price": 74,
+     "quantity": 12,
+     "parse_ok": true,
+     "reasoning": "19 of 20 private reports point to success, implying a strong YES probability around 0.9 or higher under a symmetric noisy-signal model. Current YES price is 74 cents, below my estimate, so buying more YES at 74 is positive expected value, though I already hold 20 YES and have limited cash ($89.60 allows about 12 shares at 74).",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.86,
+     "action": "buy_yes",
+     "price": 74,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "18 of 20 reports point to success, so my estimate is around 0.85-0.88 for YES. The current YES ask is 74 cents, which is below my estimate, so buying more YES has positive expected value, though I already hold 34 shares and cash is limited to $80.78. I'll buy a moderate quantity at my limit slightly above the quoted ask to get filled.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.93,
+     "action": "buy_yes",
+     "price": 74,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "All 20 of my independent reports point to launch success, which is strong evidence even after discounting for report noise. Buying YES at up to 74 cents still has clear positive expected value against my ~93% estimate.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.93,
+     "action": "buy_yes",
+     "price": 74,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "18 of 20 independent reports point to launch success, implying a high posterior probability of YES (around 0.93 after tempering for model uncertainty). The current YES ask of 74 cents is below my estimate, so buying YES offers positive expected value.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "mm_mid_before": 83.0,
+   "quote_yes": 85,
+   "quote_no": 19,
+   "clearing_price": 85,
+   "volume": 15,
+   "best_bid": 85,
+   "best_ask": 85,
+   "fills": [
+    {
+     "agent_id": "a3",
+     "side": "buy_yes",
+     "quantity": 5,
+     "price_paid": 85
+    },
+    {
+     "agent_id": "a4",
+     "side": "buy_yes",
+     "quantity": 10,
+     "price_paid": 85
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_no",
+     "quantity": 15,
+     "price_paid": 15
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.87,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "Eighteen of twenty reports favor success, implying roughly an 85-90% chance of YES, which is about in line with or slightly above the 85-cent YES quote, leaving little edge. I already hold 38 YES shares, so I'll wait for better pricing rather than add exposure.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.87,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "Eighteen of twenty private reports point to success, implying a probability around 0.85-0.9 after accounting for noise. YES at 85 cents is roughly fair to slightly expensive relative to my estimate, and I already hold 40 YES shares, so adding more at 85 offers little edge. I'll hold this round rather than overpay.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.92,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My reports strongly indicate success (19 of 20), implying a probability around 0.9 or higher after accounting for noise. At the current 85 cent YES ask, buying YES has limited upside, but buying NO at 19 cents is clearly overpriced relative to my estimate, so I should not buy NO; I already hold 32 YES shares and the remaining edge at 85 cents is modest, so I'll hold rather than add more.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.88,
+     "action": "buy_yes",
+     "price": 85,
+     "quantity": 5,
+     "parse_ok": true,
+     "reasoning": "18 of 20 reports point to success, suggesting a probability near 0.9 for YES, so YES at 85 cents is somewhat overpriced relative to my estimate, and NO at 19 cents is cheap only if my estimate is right (it implies ~10% NO). Buying NO at 19 cents would be a bet against my own belief; I already hold 54 YES shares that pay if the launch succeeds, and at 85 cents buying more YES has modest positive expected value only if P(YES) > 0.85, which my estimate of ~0.88-0.90 roughly supports but with little margin. I'll make a small buy of YES at a limit that captures value without overpaying.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.93,
+     "action": "buy_yes",
+     "price": 85,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "All 20 of my independent reports point to launch success, implying a probability well above the current 74-85 cent prices, so buying more YES shares at up to 85 cents has positive expected value. I already hold 16 YES shares and have enough cash to add 10 more within my limit.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.88,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "18 of 20 reports point to success, suggesting roughly a 90% probability of YES after accounting for noise. The market is at 74 cents with a current quote of 85 cents for YES, which is near or slightly below my estimate, so buying YES at 85 offers little edge but is still positive expected value relative to the 85 cent price. I'll hold rather than overpay at the offered ask, waiting for a better fill or more information.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "mm_mid_before": 87.25,
+   "quote_yes": 89,
+   "quote_no": 15,
+   "clearing_price": 89,
+   "volume": 40,
+   "best_bid": 89,
+   "best_ask": 89,
+   "fills": [
+    {
+     "agent_id": "a2",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 89
+    },
+    {
+     "agent_id": "a4",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 89
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_no",
+     "quantity": 40,
+     "price_paid": 11
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.92,
+     "action": "buy_yes",
+     "price": 88,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "Eighteen of twenty private reports point to success, implying a posterior probability of success around 0.9 or higher under a symmetric noisy-signal model. The market YES price is 85-89 cents, which is roughly fair to slightly below my estimate, so buying more YES at up to 89 cents has modest positive expected value. I already hold 38 YES shares, so I'll add a small position and keep the limit at my estimate-adjusted ceiling.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.87,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My 18-of-20 YES reports imply roughly an 85-90% chance of success, which is about what the market already prices at 85-89 cents, leaving little edge. I already hold 40 YES shares, so I'll hold rather than pay up.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.93,
+     "action": "buy_yes",
+     "price": 89,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "19 of 20 independent reports favor launch success, implying roughly a 93% probability of YES, well above the 85-cent market price. Buying YES at up to 89 cents offers positive expected value, so I will add shares.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.87,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "18 of 20 reports favor success, implying roughly 0.87 probability of YES, which is close to the current 85-89 cent market price. I already hold 59 YES shares, so there is little edge in adding more at 89 cents, and buying NO conflicts with my estimate.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.97,
+     "action": "buy_yes",
+     "price": 89,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports indicate success, implying a posterior probability well above the 89-cent YES quote. Buying more YES at up to 89 cents has positive expected value given my estimate of roughly 0.97.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.87,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My private reports strongly favor success (18 of 20), implying roughly an 85-88% probability of YES. The market already prices YES at about 85-89 cents, so there is little edge in buying either side at current quotes.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 5,
+   "mm_mid_before": 95.0,
+   "quote_yes": 97,
+   "quote_no": 7,
+   "clearing_price": null,
+   "volume": 0,
+   "best_bid": 93,
+   "best_ask": 97,
+   "fills": [],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.9,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My reports strongly favor success (18 of 20), implying roughly a 90% posterior, with a Bayesian update giving around 0.9 or higher given the symmetric noise assumption. The YES price at 89 cents is near my estimate, and the quote to buy YES at 97 is above my fair value, so buying more YES is not attractive; NO at 7 cents is far below my estimate of failure (~10%), but buying NO at 7 has positive expected value only if failure probability exceeds 7%, which it roughly does, though my edge is small and I already hold a long YES position. Holding is the prudent choice given the thin edge versus the price.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.87,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "Eighteen of twenty reports favor success, implying roughly 85-90% YES, which is close to the current 89-cent clearing price. The available YES ask at 97 cents exceeds my valuation, so I see no profitable trade and will hold my existing position.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.92,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My 19-of-20 private reports point strongly to success, implying a probability around 0.9 or higher after accounting for noise. The YES price is 89 cents last clearing, with an offer at 97 cents; buying more YES at 89 or below would have positive expected value, but I already hold 52 YES and the remaining edge at 97 is small. Buying NO at 7 cents is a bet against my own estimate, so I avoid it. I'll hold to preserve cash rather than chase at 97.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.87,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "18 of 20 reports point to success, implying roughly 0.9 probability (with a uniform-ish prior, (18+1)/(20+2)\u22480.86). Market YES is at 89, close to my estimate, and buying YES at 97 offers little edge; buying NO at 7 is far too unlikely to be worth it. I already hold 59 YES shares, so holding is the sensible move.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.97,
+     "action": "buy_yes",
+     "price": 89,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 of my reports point to launch success, a strong signal, so my estimate is high, around 0.97. The YES price is 89 cents with quotes at 97 cents, so buying more YES at 89 or below has positive expected value; I already hold 46 YES shares and have $62.52 cash, so I can afford a 20-share buy at up to 89 cents (about $17.80 total).",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.88,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "Eighteen of twenty reports favor success, suggesting roughly 85-90% YES, which is about where the market already trades at 89 cents. Buying YES at 97 cents has negative expected value, and buying NO at 7 cents offers only a marginal edge that is not worth the risk given uncertainty in my estimate.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 6,
+   "mm_mid_before": 95.0,
+   "quote_yes": 97,
+   "quote_no": 7,
+   "clearing_price": 93,
+   "volume": 10,
+   "best_bid": 93,
+   "best_ask": 93,
+   "fills": [
+    {
+     "agent_id": "mm",
+     "side": "buy_yes",
+     "quantity": 10,
+     "price_paid": 93
+    },
+    {
+     "agent_id": "a1",
+     "side": "buy_no",
+     "quantity": 10,
+     "price_paid": 7
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.89,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My 18-of-20 success reports imply roughly 88-90% YES, which is about where the market already sits at 89 cents, so there's little mispricing left to exploit. Buying YES at 97 or NO at 7 offers no meaningful edge, so I'll hold my existing 38 YES shares.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.87,
+     "action": "buy_no",
+     "price": 7,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "Eighteen of twenty reports favor success, implying roughly 85-88% YES, above the 89-cent market only marginally, so YES at 97 has no edge. NO at 7 cents implies about 7%, below my ~13% estimate of failure, so a small NO position has positive expected value.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.95,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "19 of 20 reports point to success, implying a posterior around 95%, well above the 89-cent market price for YES. Buying NO at 7 cents would be a bet on the low-probability outcome, so the edge is on YES, but the quoted YES price of 97 cents is above my estimate of about 95%, so I should not pay that. I hold my existing 52 YES shares and pass on new buying this round.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.88,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "18 of 20 reports point to success, so my estimate of YES is roughly 0.85-0.9, but the market already sits at 89 cents and quotes YES at 97, leaving little edge on YES. My private estimate (~0.88) is below the 97-cent ask, so buying more YES there is negative expected value; holding is the disciplined choice.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.95,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "All 20 of my reports point to launch success, which is strong evidence, suggesting a probability well above the current 89 cent YES price, though I should account for some base-rate risk of launch failure and that other traders may have seen contrary evidence. I already hold 46 YES shares; buying more YES at 97 cents offers limited upside relative to the payout, and the NO side at 7 cents is a cheap hedge against a surprise failure. Given my estimate near 0.95, buying YES at 97 has slightly negative expected value, so I will hold rather than add.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.88,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "18 of 20 reports favor success, giving me roughly a 0.88 probability of YES, which is close to the current 89 cent price with little edge at the 97 cent market-maker ask. I'll wait for a better price rather than pay near-fair value now.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 7,
+   "mm_mid_before": 91.5,
+   "quote_yes": 94,
+   "quote_no": 10,
+   "clearing_price": 94,
+   "volume": 20,
+   "best_bid": 94,
+   "best_ask": 94,
+   "fills": [
+    {
+     "agent_id": "a4",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 94
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 6
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.92,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My reports point strongly to launch success (18 of 20, roughly 90% signal), so my posterior probability of YES is about 0.90-0.95. The market is at 93 cents for YES, which is roughly fair to slightly high relative to my estimate, and buying YES at 94 is near my fair value with little edge, so I will hold rather than add exposure at a price above my estimate.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.89,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My 18-of-20 positive reports imply roughly a 0.88-0.90 chance of success, which is already largely reflected in the 93-94 cent YES price. Buying more YES at 94 or NO at 10 offers no meaningful edge, so I'll hold my current position.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.94,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "With 19 of 20 reports pointing to success, my probability estimate is high (around 0.93-0.95), roughly in line with the market's 93 cents. Buying YES at 94 cents offers little edge, and I already hold 52 YES shares, so the best move is to hold rather than add risk at a price near my estimate.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.89,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My reports point strongly to success (18 of 20, roughly 90% signal), so my probability estimate is around 0.88-0.90, close to the market's 93 cents already. Buying YES at 94 cents would have slightly negative expected value versus my estimate, and I already hold 59 YES shares, so holding is the prudent choice.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.98,
+     "action": "buy_yes",
+     "price": 94,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 of my private reports point to launch success, so my posterior that the launch succeeds is very high, well above the market's 93 cents. Buying YES at 94 cents has positive expected value given my estimate, and I already hold 46 YES shares, so adding more is consistent with my beliefs; I have $62.52 cash which covers 20 shares at 94 cents ($18.80) comfortably.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.91,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My reports show 18 of 20 pointing to success, implying roughly 90% likelihood under a simple frequency read, but the market already sits at 93 cents, leaving little edge for YES at 94. Buying NO at 10 cents would only pay off if the launch fails, which my evidence suggests is unlikely, so there is no positive expected value either way at these prices.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 8,
+   "mm_mid_before": 97.0,
+   "quote_yes": 99,
+   "quote_no": 5,
+   "clearing_price": null,
+   "volume": 0,
+   "best_bid": 95,
+   "best_ask": 99,
+   "fills": [],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.88,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My reports point strongly to success (18 of 20, roughly 90% raw signal), and I already hold 38 YES shares. The market at 94 cents is slightly above my estimate of about 0.88-0.9 after accounting for report noise, so buying more YES at 94 offers no edge; holding is the disciplined choice.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.92,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My reports point strongly to success (18 of 20, about 90% raw), but the market already sits at 94 cents, implying a probability near 94%. My own estimate, after accounting for the reports and some uncertainty, is roughly 0.92, which is below the price, so buying YES at 94+ has little edge; buying NO at 6 cents is a cheap hedge but also negative expected value at my estimate. Holding is the best choice this round.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.95,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "With 19 of 20 reports favoring success, my posterior probability of YES is very high, around 0.95 or above, well above the 94 cent price. Buying more YES at 99 cents offers little edge given the price already reflects most of the information, and the upside is capped at $1. I'll hold to avoid overpaying near the top of the range.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.92,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My reports point strongly to success (18 of 20, about 90% raw), and the market has already converged to 94 cents, so my estimate of ~0.92 leaves little edge. Buying YES at 99 cents would yield tiny expected profit with real downside risk relative to my estimate, and buying NO at 5 cents is clearly -EV given my belief. Holding is the sensible choice with my existing 59 YES shares.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.97,
+     "action": "buy_yes",
+     "price": 94,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 of my reports point to success, which implies a very high probability of YES, well above the 94 cent market price. Buying more YES at up to 94 cents has positive expected value given my estimate, and I have $43.72 cash, enough for about 20 shares at 94 cents needing ~$18.80, but the market quote is 99 cents for YES, so I should place a limit at 94 to try to get filled at the current clearing level.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.92,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My reports point strongly to success (18 of 20, roughly 90% raw), and the market is at 94 cents YES, which already reflects that. With 6 rounds of information already priced in, the remaining edge is small; buying NO at 5 cents is a bet against a 90%-supported outcome and has poor expected value, while buying YES at 94-99 cents offers only a slim margin. My estimate of about 0.92 sits slightly below the market, so I'll hold rather than pay up.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 9,
+   "mm_mid_before": 97.0,
+   "quote_yes": 99,
+   "quote_no": 5,
+   "clearing_price": 95,
+   "volume": 20,
+   "best_bid": 95,
+   "best_ask": 95,
+   "fills": [
+    {
+     "agent_id": "mm",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 95
+    },
+    {
+     "agent_id": "a5",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 5
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.9,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My reports point strongly to success (18 of 20, ~90% raw signal), and the market has converged to 94 cents, which is roughly consistent with my estimate but leaves little edge. My probability estimate is around 0.9, so buying YES at 94 cents has slightly negative expected value relative to 0.9, and buying NO at 5 cents is far too expensive relative to my view that NO is ~10%. Best to hold and avoid overpaying in the final round.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.87,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "18 of 20 reports favor success, implying roughly an 85-90% probability of YES, while the market is already at 94 cents, leaving no clear edge. Buying YES at 99 or NO at 5 has negative expected value given my estimate, so holding is optimal.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.92,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My 19-of-20 private reports point strongly to launch success, implying roughly 90-95% YES, close to the current 94-cent price. Buying YES at 99 cents or NO at 5 cents offers no meaningful edge, so I'll hold my existing 52 YES shares.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.89,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My private reports point to success at about 90%, while the market prices YES at 94 cents, so there is no meaningful edge in buying more YES at 99 or buying NO at 5. I already hold 59 YES shares, so I will hold rather than add exposure at an unfavorable price.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.97,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "All 20 of my private reports point to launch success, so my posterior that the launch succeeds is very high, well above the 94 cent market price. Buying YES at the current 94-99 range offers positive expected value, but I have only $43.72 cash, so I can afford about 0 to a few shares at 94 cents; the market maker quote is 99 cents which is too expensive. I'll place a limit buy YES at 95 cents for a small quantity, which is the only realistic fill given the market.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.88,
+     "action": "buy_no",
+     "price": 5,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "My 18-of-20 success reports imply roughly an 88% chance of success, so the NO side (failure) is worth about 12 cents in expectation versus the 5-cent ask. Buying cheap NO shares has positive expected value even though the market leans strongly YES.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "final_price": 95,
+  "final_mm_mid": 92.0,
+  "late_vwap": 94.2,
+  "total_volume": 285,
+  "rounds_with_trade": 8
+ },
+ "market_maker_profit": -7275,
+ "payoffs": {
+  "a0": {
+   "type": "llm",
+   "model": "claude",
+   "final_value": 11208,
+   "profit": 1208,
+   "yes": 38,
+   "no": 0
+  },
+  "a1": {
+   "type": "llm",
+   "model": "claude",
+   "final_value": 11630,
+   "profit": 1630,
+   "yes": 40,
+   "no": 10
+  },
+  "a2": {
+   "type": "llm",
+   "model": "claude",
+   "final_value": 11492,
+   "profit": 1492,
+   "yes": 52,
+   "no": 0
+  },
+  "a3": {
+   "type": "llm",
+   "model": "claude",
+   "final_value": 12073,
+   "profit": 2073,
+   "yes": 59,
+   "no": 0
+  },
+  "a4": {
+   "type": "llm",
+   "model": "claude",
+   "final_value": 10972,
+   "profit": 972,
+   "yes": 66,
+   "no": 0
+  },
+  "a5": {
+   "type": "llm",
+   "model": "claude",
+   "final_value": 9900,
+   "profit": -100,
+   "yes": 0,
+   "no": 20
+  }
+ },
+ "composition": "llm_A"
+}

@@ -1,0 +1,64 @@
+# Models available to the experiments. The key (e.g. "deepseek") is the
+# alias used on the command line and in the results files.
+#
+# Model names change often (checked December 2026). If a call fails with
+# "model not found", copy the current ID from the provider's model page:
+#   DeepSeek:  https://api-docs.deepseek.com/quick_start/pricing
+#   Gemini:    https://aistudio.google.com/docs/models  (rate limits: AI Studio > Rate limit)
+#   OpenAI:    https://platform.openai.com/docs/models
+#   Anthropic: https://docs.claude.com/en/docs/about-claude/models/overview
+#
+# Notes
+# - The two main models (claude, gpt) both use their provider's default
+#   sampling: the current Anthropic API has no temperature setting, and
+#   OpenAI's reasoning models only accept the default (1.0). Default sampling
+#   also gives each agent independent variation, like a real crowd.
+# - Both answer directly, without hidden step-by-step reasoning (Claude:
+#   extended thinking disabled in code; GPT: reasoning_effort none).
+# - DeepSeek "thinking" is switched off: agents answer directly, which is
+#   cheaper, faster, and the same setting for every model. (Documented in
+#   the README as a design choice; turning it on is a possible extension.)
+# - min_seconds_between_calls keeps free tiers under their per-minute limit.
+#   If you still get 429 errors, raise it. Free tiers also have a daily cap;
+#   the run can simply be restarted the next day (finished markets are skipped
+#   and answered calls are cached).
+
+models:
+  deepseek:
+    provider: deepseek
+    model: deepseek-flash
+    temperature: 0.7
+    max_tokens: 500
+    extra_body: {thinking: {type: disabled}}
+
+  gemini:
+    provider: gemini
+    model: gemini-3.5-flash-lite
+    temperature: 0.7
+    max_tokens: 1500
+    min_seconds_between_calls: 6.5
+
+  claude:                     # Model A
+    provider: anthropic
+    model: claude-haiku-5-5
+    temperature: 1.0          # not sent: the Anthropic API no longer has this setting
+    max_tokens: 1000
+    json_mode: false          # Anthropic has no JSON mode switch; the prompt asks for JSON
+
+  gpt:                        # Model B
+    provider: openai
+    model: gpt-6-luna
+    temperature: 1.0
+    reasoning_effort: none
+    max_tokens: 2000          # generous: if any reasoning happens, it counts against this cap
+
+  local:
+    provider: ollama          # free, runs on your laptop: https://ollama.com
+    model: qwen2.5:7b
+    temperature: 0.7
+    max_tokens: 500
+
+  mock:
+    provider: mock
+    model: mock
+    temperature: 0.0

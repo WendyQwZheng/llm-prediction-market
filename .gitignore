@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+# Mock (pipeline-test) outputs are not part of the results
+results_mock/
+figures_mock/

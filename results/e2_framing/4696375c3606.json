@@ -1,0 +1,1301 @@
+{
+ "market_id": "e2_framing|p=0.1|shipment|negative|rational|n=6|seed=0",
+ "config": {
+  "experiment": "e2_framing",
+  "p_event": 0.1,
+  "agents": [
+   "rational",
+   "rational",
+   "rational",
+   "rational",
+   "rational",
+   "rational"
+  ],
+  "seed": 0,
+  "scenario": "shipment",
+  "frame": "negative",
+  "n_rounds": 10,
+  "n_reports": 20,
+  "starting_cash": 10000,
+  "max_qty": 20,
+  "market_maker": true,
+  "mm_spread": 2,
+  "mm_size": 60,
+  "mm_impact": 0.15,
+  "tags": {
+   "composition": "rational",
+   "model_a": "claude",
+   "model_b": null
+  }
+ },
+ "scenario_question": "Will the cargo shipment from Port Aldren arrive late?",
+ "contract_p": 0.9,
+ "signals": [
+  {
+   "n_reports": 20,
+   "yes_reports": 20
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 15
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 17
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 20
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 19
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 19
+  }
+ ],
+ "pooled_posterior_contract": 0.9098360655737705,
+ "event_happened": false,
+ "contract_resolved_yes": true,
+ "rounds": [
+  {
+   "round": 0,
+   "mm_mid_before": 50.0,
+   "quote_yes": 52,
+   "quote_no": 52,
+   "clearing_price": 85,
+   "volume": 60,
+   "best_bid": 93,
+   "best_ask": 52,
+   "fills": [
+    {
+     "agent_id": "a0",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 85
+    },
+    {
+     "agent_id": "a3",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 85
+    },
+    {
+     "agent_id": "a5",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 85
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_no",
+     "quantity": 60,
+     "price_paid": 15
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.9545454545454546,
+     "action": "buy_yes",
+     "price": 93,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "belief 0.955, reference 50",
+     "meta": {}
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.7272727272727273,
+     "probability_estimate": 0.7272727272727273,
+     "action": "buy_yes",
+     "price": 71,
+     "quantity": 12,
+     "parse_ok": true,
+     "reasoning": "belief 0.727, reference 50",
+     "meta": {}
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.8181818181818182,
+     "probability_estimate": 0.8181818181818182,
+     "action": "buy_yes",
+     "price": 80,
+     "quantity": 17,
+     "parse_ok": true,
+     "reasoning": "belief 0.818, reference 50",
+     "meta": {}
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.9545454545454546,
+     "action": "buy_yes",
+     "price": 93,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "belief 0.955, reference 50",
+     "meta": {}
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.9090909090909091,
+     "action": "buy_yes",
+     "price": 89,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "belief 0.909, reference 50",
+     "meta": {}
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.9090909090909091,
+     "action": "buy_yes",
+     "price": 89,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "belief 0.909, reference 50",
+     "meta": {}
+    }
+   ]
+  },
+  {
+   "round": 1,
+   "mm_mid_before": 94.0,
+   "quote_yes": 96,
+   "quote_no": 8,
+   "clearing_price": 92,
+   "volume": 28,
+   "best_bid": 92,
+   "best_ask": 81,
+   "fills": [
+    {
+     "agent_id": "mm",
+     "side": "buy_yes",
+     "quantity": 28,
+     "price_paid": 92
+    },
+    {
+     "agent_id": "a1",
+     "side": "buy_no",
+     "quantity": 8,
+     "price_paid": 8
+    },
+    {
+     "agent_id": "a2",
+     "side": "buy_no",
+     "quantity": 6,
+     "price_paid": 8
+    },
+    {
+     "agent_id": "a5",
+     "side": "buy_no",
+     "quantity": 4,
+     "price_paid": 8
+    },
+    {
+     "agent_id": "a4",
+     "side": "buy_no",
+     "quantity": 4,
+     "price_paid": 8
+    },
+    {
+     "agent_id": "a0",
+     "side": "buy_no",
+     "quantity": 3,
+     "price_paid": 8
+    },
+    {
+     "agent_id": "a3",
+     "side": "buy_no",
+     "quantity": 3,
+     "price_paid": 8
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.9022727272727273,
+     "action": "buy_no",
+     "price": 8,
+     "quantity": 3,
+     "parse_ok": true,
+     "reasoning": "belief 0.902, reference 94",
+     "meta": {}
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.7272727272727273,
+     "probability_estimate": 0.7886363636363636,
+     "action": "buy_no",
+     "price": 19,
+     "quantity": 8,
+     "parse_ok": true,
+     "reasoning": "belief 0.789, reference 94",
+     "meta": {}
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.8181818181818182,
+     "probability_estimate": 0.8340909090909091,
+     "action": "buy_no",
+     "price": 15,
+     "quantity": 6,
+     "parse_ok": true,
+     "reasoning": "belief 0.834, reference 94",
+     "meta": {}
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.9022727272727273,
+     "action": "buy_no",
+     "price": 8,
+     "quantity": 3,
+     "parse_ok": true,
+     "reasoning": "belief 0.902, reference 94",
+     "meta": {}
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.8795454545454545,
+     "action": "buy_no",
+     "price": 10,
+     "quantity": 4,
+     "parse_ok": true,
+     "reasoning": "belief 0.880, reference 94",
+     "meta": {}
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.8795454545454545,
+     "action": "buy_no",
+     "price": 10,
+     "quantity": 4,
+     "parse_ok": true,
+     "reasoning": "belief 0.880, reference 94",
+     "meta": {}
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "mm_mid_before": 87.8,
+   "quote_yes": 90,
+   "quote_no": 14,
+   "clearing_price": 91,
+   "volume": 8,
+   "best_bid": 92,
+   "best_ask": 84,
+   "fills": [
+    {
+     "agent_id": "a3",
+     "side": "buy_yes",
+     "quantity": 4,
+     "price_paid": 91
+    },
+    {
+     "agent_id": "a0",
+     "side": "buy_yes",
+     "quantity": 4,
+     "price_paid": 91
+    },
+    {
+     "agent_id": "a1",
+     "side": "buy_no",
+     "quantity": 4,
+     "price_paid": 9
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_no",
+     "quantity": 4,
+     "price_paid": 9
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.9372727272727273,
+     "action": "buy_yes",
+     "price": 92,
+     "quantity": 4,
+     "parse_ok": true,
+     "reasoning": "belief 0.937, reference 88",
+     "meta": {}
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.7272727272727273,
+     "probability_estimate": 0.8236363636363637,
+     "action": "buy_no",
+     "price": 16,
+     "quantity": 4,
+     "parse_ok": true,
+     "reasoning": "belief 0.824, reference 88",
+     "meta": {}
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.8181818181818182,
+     "probability_estimate": 0.8690909090909091,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "belief 0.869 ~ reference 88c, hold",
+     "meta": {}
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.9372727272727273,
+     "action": "buy_yes",
+     "price": 92,
+     "quantity": 4,
+     "parse_ok": true,
+     "reasoning": "belief 0.937, reference 88",
+     "meta": {}
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.9145454545454546,
+     "action": "buy_yes",
+     "price": 89,
+     "quantity": 2,
+     "parse_ok": true,
+     "reasoning": "belief 0.915, reference 88",
+     "meta": {}
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.9145454545454546,
+     "action": "buy_yes",
+     "price": 89,
+     "quantity": 2,
+     "parse_ok": true,
+     "reasoning": "belief 0.915, reference 88",
+     "meta": {}
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "mm_mid_before": 91.6,
+   "quote_yes": 94,
+   "quote_no": 10,
+   "clearing_price": 89,
+   "volume": 10,
+   "best_bid": 90,
+   "best_ask": 84,
+   "fills": [
+    {
+     "agent_id": "mm",
+     "side": "buy_yes",
+     "quantity": 10,
+     "price_paid": 89
+    },
+    {
+     "agent_id": "a1",
+     "side": "buy_no",
+     "quantity": 6,
+     "price_paid": 11
+    },
+    {
+     "agent_id": "a2",
+     "side": "buy_no",
+     "quantity": 4,
+     "price_paid": 11
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.9322727272727274,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "belief 0.932 ~ reference 92c, hold",
+     "meta": {}
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.7272727272727273,
+     "probability_estimate": 0.8186363636363636,
+     "action": "buy_no",
+     "price": 16,
+     "quantity": 6,
+     "parse_ok": true,
+     "reasoning": "belief 0.819, reference 92",
+     "meta": {}
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.8181818181818182,
+     "probability_estimate": 0.8640909090909091,
+     "action": "buy_no",
+     "price": 12,
+     "quantity": 4,
+     "parse_ok": true,
+     "reasoning": "belief 0.864, reference 92",
+     "meta": {}
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.9322727272727274,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "belief 0.932 ~ reference 92c, hold",
+     "meta": {}
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.9095454545454545,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "belief 0.910 ~ reference 92c, hold",
+     "meta": {}
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.9095454545454545,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "belief 0.910 ~ reference 92c, hold",
+     "meta": {}
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "mm_mid_before": 87.5,
+   "quote_yes": 90,
+   "quote_no": 14,
+   "clearing_price": 89,
+   "volume": 6,
+   "best_bid": 90,
+   "best_ask": 83,
+   "fills": [
+    {
+     "agent_id": "a0",
+     "side": "buy_yes",
+     "quantity": 3,
+     "price_paid": 89
+    },
+    {
+     "agent_id": "a3",
+     "side": "buy_yes",
+     "quantity": 3,
+     "price_paid": 89
+    },
+    {
+     "agent_id": "a1",
+     "side": "buy_no",
+     "quantity": 4,
+     "price_paid": 11
+    },
+    {
+     "agent_id": "a2",
+     "side": "buy_no",
+     "quantity": 2,
+     "price_paid": 11
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.9222727272727274,
+     "action": "buy_yes",
+     "price": 90,
+     "quantity": 3,
+     "parse_ok": true,
+     "reasoning": "belief 0.922, reference 88",
+     "meta": {}
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.7272727272727273,
+     "probability_estimate": 0.8086363636363636,
+     "action": "buy_no",
+     "price": 17,
+     "quantity": 4,
+     "parse_ok": true,
+     "reasoning": "belief 0.809, reference 88",
+     "meta": {}
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.8181818181818182,
+     "probability_estimate": 0.8540909090909091,
+     "action": "buy_no",
+     "price": 13,
+     "quantity": 2,
+     "parse_ok": true,
+     "reasoning": "belief 0.854, reference 88",
+     "meta": {}
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.9222727272727274,
+     "action": "buy_yes",
+     "price": 90,
+     "quantity": 3,
+     "parse_ok": true,
+     "reasoning": "belief 0.922, reference 88",
+     "meta": {}
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.8995454545454545,
+     "action": "buy_yes",
+     "price": 88,
+     "quantity": 2,
+     "parse_ok": true,
+     "reasoning": "belief 0.900, reference 88",
+     "meta": {}
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.8995454545454545,
+     "action": "buy_yes",
+     "price": 88,
+     "quantity": 2,
+     "parse_ok": true,
+     "reasoning": "belief 0.900, reference 88",
+     "meta": {}
+    }
+   ]
+  },
+  {
+   "round": 5,
+   "mm_mid_before": 89.0,
+   "quote_yes": 91,
+   "quote_no": 13,
+   "clearing_price": 87,
+   "volume": 8,
+   "best_bid": 90,
+   "best_ask": 83,
+   "fills": [
+    {
+     "agent_id": "a0",
+     "side": "buy_yes",
+     "quantity": 2,
+     "price_paid": 87
+    },
+    {
+     "agent_id": "a3",
+     "side": "buy_yes",
+     "quantity": 2,
+     "price_paid": 87
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_yes",
+     "quantity": 4,
+     "price_paid": 87
+    },
+    {
+     "agent_id": "a1",
+     "side": "buy_no",
+     "quantity": 5,
+     "price_paid": 13
+    },
+    {
+     "agent_id": "a2",
+     "side": "buy_no",
+     "quantity": 3,
+     "price_paid": 13
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.9222727272727274,
+     "action": "buy_yes",
+     "price": 90,
+     "quantity": 2,
+     "parse_ok": true,
+     "reasoning": "belief 0.922, reference 89",
+     "meta": {}
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.7272727272727273,
+     "probability_estimate": 0.8086363636363636,
+     "action": "buy_no",
+     "price": 17,
+     "quantity": 5,
+     "parse_ok": true,
+     "reasoning": "belief 0.809, reference 89",
+     "meta": {}
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.8181818181818182,
+     "probability_estimate": 0.8540909090909091,
+     "action": "buy_no",
+     "price": 13,
+     "quantity": 3,
+     "parse_ok": true,
+     "reasoning": "belief 0.854, reference 89",
+     "meta": {}
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.9222727272727274,
+     "action": "buy_yes",
+     "price": 90,
+     "quantity": 2,
+     "parse_ok": true,
+     "reasoning": "belief 0.922, reference 89",
+     "meta": {}
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.8995454545454545,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "belief 0.900 ~ reference 89c, hold",
+     "meta": {}
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.8995454545454545,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "belief 0.900 ~ reference 89c, hold",
+     "meta": {}
+    }
+   ]
+  },
+  {
+   "round": 6,
+   "mm_mid_before": 86.4,
+   "quote_yes": 88,
+   "quote_no": 16,
+   "clearing_price": 87,
+   "volume": 6,
+   "best_bid": 89,
+   "best_ask": 82,
+   "fills": [
+    {
+     "agent_id": "a3",
+     "side": "buy_yes",
+     "quantity": 3,
+     "price_paid": 87
+    },
+    {
+     "agent_id": "a0",
+     "side": "buy_yes",
+     "quantity": 3,
+     "price_paid": 87
+    },
+    {
+     "agent_id": "a1",
+     "side": "buy_no",
+     "quantity": 4,
+     "price_paid": 13
+    },
+    {
+     "agent_id": "a2",
+     "side": "buy_no",
+     "quantity": 2,
+     "price_paid": 13
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.9122727272727273,
+     "action": "buy_yes",
+     "price": 89,
+     "quantity": 3,
+     "parse_ok": true,
+     "reasoning": "belief 0.912, reference 86",
+     "meta": {}
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.7272727272727273,
+     "probability_estimate": 0.7986363636363636,
+     "action": "buy_no",
+     "price": 18,
+     "quantity": 4,
+     "parse_ok": true,
+     "reasoning": "belief 0.799, reference 86",
+     "meta": {}
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.8181818181818182,
+     "probability_estimate": 0.8440909090909091,
+     "action": "buy_no",
+     "price": 14,
+     "quantity": 2,
+     "parse_ok": true,
+     "reasoning": "belief 0.844, reference 86",
+     "meta": {}
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.9122727272727273,
+     "action": "buy_yes",
+     "price": 89,
+     "quantity": 3,
+     "parse_ok": true,
+     "reasoning": "belief 0.912, reference 86",
+     "meta": {}
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.8895454545454545,
+     "action": "buy_yes",
+     "price": 87,
+     "quantity": 2,
+     "parse_ok": true,
+     "reasoning": "belief 0.890, reference 86",
+     "meta": {}
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.8895454545454545,
+     "action": "buy_yes",
+     "price": 87,
+     "quantity": 2,
+     "parse_ok": true,
+     "reasoning": "belief 0.890, reference 86",
+     "meta": {}
+    }
+   ]
+  },
+  {
+   "round": 7,
+   "mm_mid_before": 87.0,
+   "quote_yes": 89,
+   "quote_no": 15,
+   "clearing_price": 88,
+   "volume": 6,
+   "best_bid": 89,
+   "best_ask": 82,
+   "fills": [
+    {
+     "agent_id": "a0",
+     "side": "buy_yes",
+     "quantity": 3,
+     "price_paid": 88
+    },
+    {
+     "agent_id": "a3",
+     "side": "buy_yes",
+     "quantity": 3,
+     "price_paid": 88
+    },
+    {
+     "agent_id": "a1",
+     "side": "buy_no",
+     "quantity": 4,
+     "price_paid": 12
+    },
+    {
+     "agent_id": "a2",
+     "side": "buy_no",
+     "quantity": 2,
+     "price_paid": 12
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.9122727272727273,
+     "action": "buy_yes",
+     "price": 89,
+     "quantity": 3,
+     "parse_ok": true,
+     "reasoning": "belief 0.912, reference 87",
+     "meta": {}
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.7272727272727273,
+     "probability_estimate": 0.7986363636363636,
+     "action": "buy_no",
+     "price": 18,
+     "quantity": 4,
+     "parse_ok": true,
+     "reasoning": "belief 0.799, reference 87",
+     "meta": {}
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.8181818181818182,
+     "probability_estimate": 0.8440909090909091,
+     "action": "buy_no",
+     "price": 14,
+     "quantity": 2,
+     "parse_ok": true,
+     "reasoning": "belief 0.844, reference 87",
+     "meta": {}
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.9122727272727273,
+     "action": "buy_yes",
+     "price": 89,
+     "quantity": 3,
+     "parse_ok": true,
+     "reasoning": "belief 0.912, reference 87",
+     "meta": {}
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.8895454545454545,
+     "action": "buy_yes",
+     "price": 87,
+     "quantity": 2,
+     "parse_ok": true,
+     "reasoning": "belief 0.890, reference 87",
+     "meta": {}
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.8895454545454545,
+     "action": "buy_yes",
+     "price": 87,
+     "quantity": 2,
+     "parse_ok": true,
+     "reasoning": "belief 0.890, reference 87",
+     "meta": {}
+    }
+   ]
+  },
+  {
+   "round": 8,
+   "mm_mid_before": 88.0,
+   "quote_yes": 90,
+   "quote_no": 14,
+   "clearing_price": 88,
+   "volume": 6,
+   "best_bid": 90,
+   "best_ask": 82,
+   "fills": [
+    {
+     "agent_id": "a3",
+     "side": "buy_yes",
+     "quantity": 3,
+     "price_paid": 88
+    },
+    {
+     "agent_id": "a0",
+     "side": "buy_yes",
+     "quantity": 3,
+     "price_paid": 88
+    },
+    {
+     "agent_id": "a1",
+     "side": "buy_no",
+     "quantity": 5,
+     "price_paid": 12
+    },
+    {
+     "agent_id": "a2",
+     "side": "buy_no",
+     "quantity": 1,
+     "price_paid": 12
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.9172727272727272,
+     "action": "buy_yes",
+     "price": 90,
+     "quantity": 3,
+     "parse_ok": true,
+     "reasoning": "belief 0.917, reference 88",
+     "meta": {}
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.7272727272727273,
+     "probability_estimate": 0.8036363636363637,
+     "action": "buy_no",
+     "price": 18,
+     "quantity": 5,
+     "parse_ok": true,
+     "reasoning": "belief 0.804, reference 88",
+     "meta": {}
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.8181818181818182,
+     "probability_estimate": 0.8490909090909091,
+     "action": "buy_no",
+     "price": 13,
+     "quantity": 2,
+     "parse_ok": true,
+     "reasoning": "belief 0.849, reference 88",
+     "meta": {}
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.9172727272727272,
+     "action": "buy_yes",
+     "price": 90,
+     "quantity": 3,
+     "parse_ok": true,
+     "reasoning": "belief 0.917, reference 88",
+     "meta": {}
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.8945454545454545,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "belief 0.895 ~ reference 88c, hold",
+     "meta": {}
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.8945454545454545,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "belief 0.895 ~ reference 88c, hold",
+     "meta": {}
+    }
+   ]
+  },
+  {
+   "round": 9,
+   "mm_mid_before": 88.0,
+   "quote_yes": 90,
+   "quote_no": 14,
+   "clearing_price": 88,
+   "volume": 6,
+   "best_bid": 90,
+   "best_ask": 82,
+   "fills": [
+    {
+     "agent_id": "a0",
+     "side": "buy_yes",
+     "quantity": 3,
+     "price_paid": 88
+    },
+    {
+     "agent_id": "a3",
+     "side": "buy_yes",
+     "quantity": 3,
+     "price_paid": 88
+    },
+    {
+     "agent_id": "a1",
+     "side": "buy_no",
+     "quantity": 5,
+     "price_paid": 12
+    },
+    {
+     "agent_id": "a2",
+     "side": "buy_no",
+     "quantity": 1,
+     "price_paid": 12
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.9172727272727272,
+     "action": "buy_yes",
+     "price": 90,
+     "quantity": 3,
+     "parse_ok": true,
+     "reasoning": "belief 0.917, reference 88",
+     "meta": {}
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.7272727272727273,
+     "probability_estimate": 0.8036363636363637,
+     "action": "buy_no",
+     "price": 18,
+     "quantity": 5,
+     "parse_ok": true,
+     "reasoning": "belief 0.804, reference 88",
+     "meta": {}
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.8181818181818182,
+     "probability_estimate": 0.8490909090909091,
+     "action": "buy_no",
+     "price": 13,
+     "quantity": 2,
+     "parse_ok": true,
+     "reasoning": "belief 0.849, reference 88",
+     "meta": {}
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.9172727272727272,
+     "action": "buy_yes",
+     "price": 90,
+     "quantity": 3,
+     "parse_ok": true,
+     "reasoning": "belief 0.917, reference 88",
+     "meta": {}
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.8945454545454545,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "belief 0.895 ~ reference 88c, hold",
+     "meta": {}
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "rational",
+     "model": null,
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.8945454545454545,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "belief 0.895 ~ reference 88c, hold",
+     "meta": {}
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "final_price": 88,
+  "final_mm_mid": 88.0,
+  "late_vwap": 87.5625,
+  "total_volume": 144,
+  "rounds_with_trade": 10
+ },
+ "market_maker_profit": -550,
+ "payoffs": {
+  "a0": {
+   "type": "rational",
+   "model": null,
+   "final_value": 10518,
+   "profit": 518,
+   "yes": 41,
+   "no": 3
+  },
+  "a1": {
+   "type": "rational",
+   "model": null,
+   "final_value": 9505,
+   "profit": -495,
+   "yes": 0,
+   "no": 45
+  },
+  "a2": {
+   "type": "rational",
+   "model": null,
+   "final_value": 9773,
+   "profit": -227,
+   "yes": 0,
+   "no": 21
+  },
+  "a3": {
+   "type": "rational",
+   "model": null,
+   "final_value": 10518,
+   "profit": 518,
+   "yes": 41,
+   "no": 3
+  },
+  "a4": {
+   "type": "rational",
+   "model": null,
+   "final_value": 9968,
+   "profit": -32,
+   "yes": 0,
+   "no": 4
+  },
+  "a5": {
+   "type": "rational",
+   "model": null,
+   "final_value": 10268,
+   "profit": 268,
+   "yes": 20,
+   "no": 4
+  }
+ },
+ "composition": "rational"
+}

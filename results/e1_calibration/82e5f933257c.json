@@ -1,0 +1,1505 @@
+{
+ "market_id": "e1_calibration|p=0.5|harvest|positive|llm_A|n=6|seed=1",
+ "config": {
+  "experiment": "e1_calibration",
+  "p_event": 0.5,
+  "agents": [
+   "llm:claude",
+   "llm:claude",
+   "llm:claude",
+   "llm:claude",
+   "llm:claude",
+   "llm:claude"
+  ],
+  "seed": 1,
+  "scenario": "harvest",
+  "frame": "positive",
+  "n_rounds": 10,
+  "n_reports": 20,
+  "starting_cash": 10000,
+  "max_qty": 20,
+  "market_maker": true,
+  "mm_spread": 2,
+  "mm_size": 60,
+  "mm_impact": 0.15,
+  "tags": {
+   "composition": "llm_A",
+   "model_a": "claude",
+   "model_b": null
+  }
+ },
+ "scenario_question": "Will the Velmont valley harvest exceed its target this season?",
+ "contract_p": 0.5,
+ "signals": [
+  {
+   "n_reports": 20,
+   "yes_reports": 8
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 11
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 12
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 6
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 12
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 8
+  }
+ ],
+ "pooled_posterior_contract": 0.47540983606557374,
+ "event_happened": true,
+ "contract_resolved_yes": true,
+ "rounds": [
+  {
+   "round": 0,
+   "mm_mid_before": 50.0,
+   "quote_yes": 52,
+   "quote_no": 52,
+   "clearing_price": 52,
+   "volume": 25,
+   "best_bid": 52,
+   "best_ask": 48,
+   "fills": [
+    {
+     "agent_id": "a2",
+     "side": "buy_yes",
+     "quantity": 10,
+     "price_paid": 52
+    },
+    {
+     "agent_id": "a4",
+     "side": "buy_yes",
+     "quantity": 10,
+     "price_paid": 52
+    },
+    {
+     "agent_id": "a1",
+     "side": "buy_yes",
+     "quantity": 5,
+     "price_paid": 52
+    },
+    {
+     "agent_id": "a5",
+     "side": "buy_no",
+     "quantity": 10,
+     "price_paid": 48
+    },
+    {
+     "agent_id": "a3",
+     "side": "buy_no",
+     "quantity": 10,
+     "price_paid": 48
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_no",
+     "quantity": 5,
+     "price_paid": 48
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.4090909090909091,
+     "probability_estimate": 0.4,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "8 of 20 reports point to exceeding the target and 12 point to falling short, so the evidence favors NO, roughly 40% YES under a simple proportion, though reports are noisy and the prior is unknown. At a quoted 52 cents for NO (implying 48% YES), the price is above my estimate, so I should not buy at that level.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.5454545454545454,
+     "probability_estimate": 0.55,
+     "action": "buy_yes",
+     "price": 52,
+     "quantity": 5,
+     "parse_ok": true,
+     "reasoning": "11 of 20 reports point to exceeding the target, a weak majority, so my estimate is about 55%. At the quoted 52 cents for YES, the edge is small but positive, so I'll buy a modest quantity of YES.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.5909090909090909,
+     "probability_estimate": 0.59,
+     "action": "buy_yes",
+     "price": 52,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "12 of 20 independent reports point to YES, a raw fraction of 0.60, which with a uniform prior suggests roughly 60% probability of YES (slightly shrunk toward 50% for noise). At a 52 cent YES quote, buying YES has positive expected value if my estimate of about 0.58-0.60 is right.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.3181818181818182,
+     "probability_estimate": 0.32,
+     "action": "buy_no",
+     "price": 52,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "6 of 20 reports point to exceeding the target, so the evidence favors NO, roughly 30% YES under a simple proportion estimate. The market quotes YES at 52 cents, which is well above that estimate, so buying NO at 52 cents (equivalent to selling YES at 48) offers positive expected value.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.5909090909090909,
+     "probability_estimate": 0.58,
+     "action": "buy_yes",
+     "price": 52,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "12 of 20 independent reports point to YES, giving a raw proportion of 60%. Shrinking toward a uniform prior slightly, my estimate is about 58%, which is above the 52-cent YES quote, so buying YES has positive expected value.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.4090909090909091,
+     "probability_estimate": 0.4,
+     "action": "buy_no",
+     "price": 52,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "8 of 20 reports point to exceeding the target, so the evidence leans NO (roughly 40% YES under a uniform prior with noisy reports). Buying NO at 52 cents is above my estimated value of about 60 cents for NO, so there is a modest edge; I will buy NO at 52 cents, sized conservatively.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 1,
+   "mm_mid_before": 52.75,
+   "quote_yes": 55,
+   "quote_no": 49,
+   "clearing_price": 51,
+   "volume": 30,
+   "best_bid": 55,
+   "best_ask": 51,
+   "fills": [
+    {
+     "agent_id": "a4",
+     "side": "buy_yes",
+     "quantity": 5,
+     "price_paid": 51
+    },
+    {
+     "agent_id": "a2",
+     "side": "buy_yes",
+     "quantity": 8,
+     "price_paid": 51
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_yes",
+     "quantity": 17,
+     "price_paid": 51
+    },
+    {
+     "agent_id": "a0",
+     "side": "buy_no",
+     "quantity": 10,
+     "price_paid": 49
+    },
+    {
+     "agent_id": "a5",
+     "side": "buy_no",
+     "quantity": 10,
+     "price_paid": 49
+    },
+    {
+     "agent_id": "a3",
+     "side": "buy_no",
+     "quantity": 10,
+     "price_paid": 49
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.4090909090909091,
+     "probability_estimate": 0.4,
+     "action": "buy_no",
+     "price": 49,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "My reports lean toward the harvest falling short (8 of 20 favor exceeding), suggesting roughly a 40% chance of YES, while the market prices YES at 52 cents. I'll buy NO at up to 49 cents, where I see positive expected value.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.5454545454545454,
+     "probability_estimate": 0.55,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My private reports lean slightly toward YES (11 of 20), giving an estimate around 55%, which is essentially priced in at the 55-cent YES quote. Neither side offers a meaningful edge, so I'll hold my position.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.5909090909090909,
+     "probability_estimate": 0.63,
+     "action": "buy_yes",
+     "price": 55,
+     "quantity": 8,
+     "parse_ok": true,
+     "reasoning": "My reports lean 12-8 toward the harvest exceeding target, implying roughly a 62-64% YES probability. The market quotes YES near 55 cents, so buying YES at or below 55 offers positive expected value.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.3181818181818182,
+     "probability_estimate": 0.3,
+     "action": "buy_no",
+     "price": 49,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "My private reports point toward NO: 14 of 20 say the harvest falls short, so my estimate of YES is about 0.30, well below the 52-cent market price. I already hold 10 NO shares; buying more NO at 49 cents is cheaper than my estimated fair value of about 70 cents for NO.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.5909090909090909,
+     "probability_estimate": 0.6,
+     "action": "buy_yes",
+     "price": 55,
+     "quantity": 5,
+     "parse_ok": true,
+     "reasoning": "12 of 20 reports point to YES, a raw frequency of 60%, which suggests a modest edge over the 52-cent market price, though reports are noisy and the market price may already reflect other traders' information. I already hold 10 YES shares, so I'll buy a moderate amount of YES at up to 55 cents to capture the slight edge without overcommitting.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.4090909090909091,
+     "probability_estimate": 0.4,
+     "action": "buy_no",
+     "price": 49,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "My reports split 8 YES versus 12 NO, implying roughly a 40% chance of YES, below the 52-cent market price. NO at 49 cents offers positive expected value against my estimate, so I'll add to my NO position.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "mm_mid_before": 48.45,
+   "quote_yes": 50,
+   "quote_no": 54,
+   "clearing_price": 50,
+   "volume": 28,
+   "best_bid": 50,
+   "best_ask": 46,
+   "fills": [
+    {
+     "agent_id": "a2",
+     "side": "buy_yes",
+     "quantity": 10,
+     "price_paid": 50
+    },
+    {
+     "agent_id": "a4",
+     "side": "buy_yes",
+     "quantity": 10,
+     "price_paid": 50
+    },
+    {
+     "agent_id": "a1",
+     "side": "buy_yes",
+     "quantity": 8,
+     "price_paid": 50
+    },
+    {
+     "agent_id": "a3",
+     "side": "buy_no",
+     "quantity": 10,
+     "price_paid": 50
+    },
+    {
+     "agent_id": "a0",
+     "side": "buy_no",
+     "quantity": 5,
+     "price_paid": 50
+    },
+    {
+     "agent_id": "a5",
+     "side": "buy_no",
+     "quantity": 10,
+     "price_paid": 50
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_no",
+     "quantity": 3,
+     "price_paid": 50
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.4090909090909091,
+     "probability_estimate": 0.4,
+     "action": "buy_no",
+     "price": 54,
+     "quantity": 5,
+     "parse_ok": true,
+     "reasoning": "My reports point 8 of 20 toward YES (40%), with 12 toward NO, so my estimate of YES is around 0.40, below the market's 51 cents. I already hold 10 NO shares, and buying NO at 54 cents is above my fair value of about 60 cents for NO only marginally, so I should buy a small amount of NO or hold; a modest NO buy at the market-maker's 54 cents is still positive expected value.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.5454545454545454,
+     "probability_estimate": 0.55,
+     "action": "buy_yes",
+     "price": 50,
+     "quantity": 8,
+     "parse_ok": true,
+     "reasoning": "Eleven of twenty independent reports point to the harvest exceeding target, implying roughly 55% YES, slightly above the market's 51 cents. Buying YES at 50 cents offers a small positive expected edge, so I'll take a moderate position.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.5909090909090909,
+     "probability_estimate": 0.6,
+     "action": "buy_yes",
+     "price": 50,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "My 12 of 20 reports favor YES, implying roughly 60% probability, above the 50-51 cent market price. Buying YES at 50 cents has positive expected value, so I'll add a moderate position.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.3181818181818182,
+     "probability_estimate": 0.33,
+     "action": "buy_no",
+     "price": 54,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "My reports point toward shortfall: 14 of 20 indicate falling short, so a naive estimate is about 30% YES (6/20), though with a prior and noise I'd shade slightly higher, around 0.33. Market YES at 51 is above my estimate, so NO looks underpriced relative to my view; I already hold 20 NO shares and can add more at up to 54 cents, which is still below my implied value of ~67 cents.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.5909090909090909,
+     "probability_estimate": 0.58,
+     "action": "buy_yes",
+     "price": 50,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "12 of 20 reports point to YES, so a naive estimate is 60%, slightly above the market's 51 cents. Shrinking toward a prior of 50% gives roughly 57-58%, so YES at 50 cents has positive expected value; I'll buy YES at up to 50 cents.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.4090909090909091,
+     "probability_estimate": 0.4,
+     "action": "buy_no",
+     "price": 54,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "My reports point 8/20 (40%) to YES, suggesting P(YES) around 0.40 with a neutral prior, below the market's 51 cents. I already hold 20 NO shares, and NO at 54 cents is above my estimated 60 cent value for NO, so buying more NO at 54 is attractive; YES at 50 is overpriced relative to my estimate of ~40.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "mm_mid_before": 50.45,
+   "quote_yes": 52,
+   "quote_no": 52,
+   "clearing_price": 48,
+   "volume": 40,
+   "best_bid": 52,
+   "best_ask": 48,
+   "fills": [
+    {
+     "agent_id": "a1",
+     "side": "buy_yes",
+     "quantity": 8,
+     "price_paid": 48
+    },
+    {
+     "agent_id": "a2",
+     "side": "buy_yes",
+     "quantity": 10,
+     "price_paid": 48
+    },
+    {
+     "agent_id": "a4",
+     "side": "buy_yes",
+     "quantity": 10,
+     "price_paid": 48
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_yes",
+     "quantity": 12,
+     "price_paid": 48
+    },
+    {
+     "agent_id": "a0",
+     "side": "buy_no",
+     "quantity": 10,
+     "price_paid": 52
+    },
+    {
+     "agent_id": "a3",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 52
+    },
+    {
+     "agent_id": "a5",
+     "side": "buy_no",
+     "quantity": 10,
+     "price_paid": 52
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.4090909090909091,
+     "probability_estimate": 0.4,
+     "action": "buy_no",
+     "price": 52,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "Eight of 20 reports indicate the harvest exceeds target, so my estimated YES probability is about 40%, implying NO is worth roughly 60 cents. The NO price of 52 cents is below that, offering positive expected value.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.5454545454545454,
+     "probability_estimate": 0.55,
+     "action": "buy_yes",
+     "price": 52,
+     "quantity": 8,
+     "parse_ok": true,
+     "reasoning": "Eleven of twenty independent reports point to the harvest exceeding target, implying roughly 55% YES, which is modestly above the market's 50-52 cent price. I'll buy a small position of YES at a limit of 52 cents to capture the edge without overcommitting.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.5909090909090909,
+     "probability_estimate": 0.58,
+     "action": "buy_yes",
+     "price": 52,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "My reports lean 12 of 20 toward YES, implying roughly a 58% probability after shrinking toward the market's 50% price. The market still trades near 50 cents, so buying a moderate amount of YES at a limit near the last price captures positive expected value.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.3181818181818182,
+     "probability_estimate": 0.35,
+     "action": "buy_no",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Only 6 of 20 private reports point to exceeding the target, implying roughly a 30-35% chance of YES, while the market prices YES at 50 cents. NO is therefore underpriced at around 50-52 cents, so I'm buying more NO up to my limit.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.5909090909090909,
+     "probability_estimate": 0.6,
+     "action": "buy_yes",
+     "price": 52,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "12 of 20 reports point to YES, a raw frequency of 60%, which suggests a probability modestly above the 50-cent market price. I already hold 25 YES shares, and buying more at 52 cents has positive expected value if my estimate of roughly 0.6 is right, though the edge is small, so I'll buy a moderate amount.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.4090909090909091,
+     "probability_estimate": 0.4,
+     "action": "buy_no",
+     "price": 52,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "My reports point to NO: 12 of 20 say falls short, so a naive estimate is about 40% YES. The market at 50 cents for YES implies more optimism than my evidence supports, so NO at 52 cents looks underpriced relative to my estimate of about 60% NO. I already hold 30 NO shares, so I'll add a modest position at a limit price at or below 52 cents.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "mm_mid_before": 46.2,
+   "quote_yes": 48,
+   "quote_no": 56,
+   "clearing_price": 48,
+   "volume": 40,
+   "best_bid": 50,
+   "best_ask": 44,
+   "fills": [
+    {
+     "agent_id": "a4",
+     "side": "buy_yes",
+     "quantity": 10,
+     "price_paid": 48
+    },
+    {
+     "agent_id": "a1",
+     "side": "buy_yes",
+     "quantity": 10,
+     "price_paid": 48
+    },
+    {
+     "agent_id": "a2",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 48
+    },
+    {
+     "agent_id": "a0",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 52
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 52
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.4090909090909091,
+     "probability_estimate": 0.4,
+     "action": "buy_no",
+     "price": 56,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "My 8-of-20 report split implies about a 40% chance of YES, so NO fair value is roughly 60 cents versus the 56-cent offer. I already hold 25 NO shares and have cash to add more, so I'll buy 20 more NO at up to 56 cents.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.5454545454545454,
+     "probability_estimate": 0.57,
+     "action": "buy_yes",
+     "price": 48,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "My reports lean YES at 11/20 (55%), a modest edge, and with a naive Bayesian update from a uniform prior the posterior is roughly 55-60%. The market at 48 cents implies a lower probability, so buying YES at 48 offers positive expected value; I already hold 21 YES shares, so I'll add a moderate amount.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.5909090909090909,
+     "probability_estimate": 0.58,
+     "action": "buy_yes",
+     "price": 48,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Twelve of twenty private reports point to the harvest exceeding target, suggesting roughly a 58-60% chance of YES, while the market sits at 48 cents. Buying YES at 48 cents has positive expected value under my estimate, so I'll add to my position.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.3181818181818182,
+     "probability_estimate": 0.35,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My reports lean toward the harvest falling short (14 of 20), implying roughly a 30-35% chance of YES, below the 48-cent market price. Buying YES at 48 is unattractive, and buying NO at 56 offers little edge over my roughly 65% NO estimate, so I'll hold my existing 50 NO shares.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.5909090909090909,
+     "probability_estimate": 0.57,
+     "action": "buy_yes",
+     "price": 50,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "Reports lean YES (12 of 20), suggesting roughly a 57% probability after modest shrinkage toward the market price. At the current 48-cent YES price there is positive expected value, so I'll add a moderate position.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.4090909090909091,
+     "probability_estimate": 0.4,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "8 of 20 reports point to exceeding target, so a naive estimate is 40% YES, with the market at 48 suggesting it may be pricing in more optimism. Based on my private evidence, YES looks overpriced at 48, so buying NO is more attractive, but I already hold 40 NO shares and the NO quote is 56, above my estimate of ~60% NO only marginally; I'll hold rather than add exposure at a poor price.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 5,
+   "mm_mid_before": 51.0,
+   "quote_yes": 53,
+   "quote_no": 51,
+   "clearing_price": 49,
+   "volume": 44,
+   "best_bid": 53,
+   "best_ask": 49,
+   "fills": [
+    {
+     "agent_id": "a4",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 49
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_yes",
+     "quantity": 24,
+     "price_paid": 49
+    },
+    {
+     "agent_id": "a3",
+     "side": "buy_no",
+     "quantity": 14,
+     "price_paid": 51
+    },
+    {
+     "agent_id": "a5",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 51
+    },
+    {
+     "agent_id": "a0",
+     "side": "buy_no",
+     "quantity": 10,
+     "price_paid": 51
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.4090909090909091,
+     "probability_estimate": 0.4,
+     "action": "buy_no",
+     "price": 51,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "8 of 20 reports point to YES, a 40% raw rate, which suggests YES is less likely than the 48-cent market price implies. I already hold 45 NO shares, and buying NO at 51 cents is cheaper than the implied NO value of roughly 52-60 cents from my estimate, so adding a modest amount of NO is justified.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.5454545454545454,
+     "probability_estimate": 0.56,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "11 of 20 reports point to YES, a raw fraction of 55%, which is only modestly above even, and the market has settled around 48 cents, implying a slightly bearish view. My own evidence suggests roughly 55-58% YES, so YES at 53 cents has slight positive expected value, but my edge is small and I already hold 31 YES shares, so I'll avoid adding more exposure at a price near my estimate.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.5909090909090909,
+     "probability_estimate": 0.58,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My reports point 12 of 20 toward YES, a raw frequency of 60%, which I shade toward a moderate estimate given noise and the market price near 48-53. I already hold 58 YES shares, and the current YES quote of 53 cents is above my estimate of roughly 0.58, so buying more YES isn't clearly profitable; I'll hold rather than add exposure.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.3181818181818182,
+     "probability_estimate": 0.3,
+     "action": "buy_no",
+     "price": 51,
+     "quantity": 14,
+     "parse_ok": true,
+     "reasoning": "Reports point 6/20 = 30% toward YES, suggesting a YES probability around 0.3, below the 48-cent market price. NO at 51 cents is underpriced relative to my estimate of ~70% NO, so buying NO is favorable; I already hold 50 NO shares, and I can afford about 14 more at 51 cents with $74.90 cash, capped by the 20-share max.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.5909090909090909,
+     "probability_estimate": 0.6,
+     "action": "buy_yes",
+     "price": 53,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "My reports point to YES 12 of 20 times, a raw estimate near 60%, while the market sits at 48 cents. I already hold 45 YES shares, so adding more YES at 53 cents has positive expected value if my estimate is right, though I should not overload given my cash constraint. I'll buy a modest amount of YES at a limit slightly above the current quote.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.4090909090909091,
+     "probability_estimate": 0.41,
+     "action": "buy_no",
+     "price": 51,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "My 8/20 YES reports imply roughly a 40-41% probability of YES, while the market trades at 48 cents YES (52 NO), so NO appears underpriced. I'll add a moderate position in NO at the 51-cent quote, keeping cash reserves.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 6,
+   "mm_mid_before": 45.4,
+   "quote_yes": 47,
+   "quote_no": 57,
+   "clearing_price": 47,
+   "volume": 35,
+   "best_bid": 47,
+   "best_ask": 43,
+   "fills": [
+    {
+     "agent_id": "a2",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 47
+    },
+    {
+     "agent_id": "a4",
+     "side": "buy_yes",
+     "quantity": 10,
+     "price_paid": 47
+    },
+    {
+     "agent_id": "a1",
+     "side": "buy_yes",
+     "quantity": 5,
+     "price_paid": 47
+    },
+    {
+     "agent_id": "a3",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 53
+    },
+    {
+     "agent_id": "a0",
+     "side": "buy_no",
+     "quantity": 10,
+     "price_paid": 53
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_no",
+     "quantity": 5,
+     "price_paid": 53
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.4090909090909091,
+     "probability_estimate": 0.4,
+     "action": "buy_no",
+     "price": 57,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "Eight of twenty independent reports favor YES, pointing to roughly a 40% chance of YES, below the market's 49-cent price. Buying NO at up to 57 cents is below my estimated 60% value for NO, so adding a modest amount has positive expected value.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.5454545454545454,
+     "probability_estimate": 0.55,
+     "action": "buy_yes",
+     "price": 47,
+     "quantity": 5,
+     "parse_ok": true,
+     "reasoning": "My reports lean YES (11 of 20, about 55%), which is a weak signal and roughly in line with the 49-cent market price, which may already reflect the crowd's information. Buying YES at 47 cents offers a slight edge relative to my estimate of about 55%, so I will buy a modest quantity.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.5909090909090909,
+     "probability_estimate": 0.6,
+     "action": "buy_yes",
+     "price": 47,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "My 12 of 20 reports point to YES, implying roughly a 60% probability, above the 47-cent YES price. Buying YES at 47 offers positive expected value, and I have enough cash for a full 20-share order.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.3181818181818182,
+     "probability_estimate": 0.3,
+     "action": "buy_no",
+     "price": 57,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "My reports point mostly to falling short: 6 of 20 indicate exceeding the target, so the naive estimate is 30% YES. The market at 49 cents implies more YES likelihood than my evidence supports, so NO looks underpriced relative to my estimate; buying NO at up to 57 cents offers positive expected value. I already hold 64 NO shares, so I'll add a modest amount within the 20-share limit and my cash ($67.76 covers 20 at 57 cents = $11.40).",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.5909090909090909,
+     "probability_estimate": 0.6,
+     "action": "buy_yes",
+     "price": 47,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "My reports lean YES at 12/20 = 60%, a modest signal, and the market is at 49 cents, so buying YES at 47 offers a small edge. I already hold 65 YES shares, so I'll add a moderate amount while keeping cash in reserve.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.4090909090909091,
+     "probability_estimate": 0.4,
+     "action": "buy_no",
+     "price": 51,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "My 8 of 20 YES reports imply roughly a 40% chance of YES, below the market's 49-51% pricing, so NO appears underpriced. I'll add modestly to my NO position with a limit at the last clearing price rather than paying the 57-cent market-maker quote.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 7,
+   "mm_mid_before": 47.75,
+   "quote_yes": 50,
+   "quote_no": 54,
+   "clearing_price": 48,
+   "volume": 30,
+   "best_bid": 50,
+   "best_ask": 47,
+   "fills": [
+    {
+     "agent_id": "a1",
+     "side": "buy_yes",
+     "quantity": 10,
+     "price_paid": 48
+    },
+    {
+     "agent_id": "a2",
+     "side": "buy_yes",
+     "quantity": 10,
+     "price_paid": 48
+    },
+    {
+     "agent_id": "a4",
+     "side": "buy_yes",
+     "quantity": 10,
+     "price_paid": 48
+    },
+    {
+     "agent_id": "a3",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 52
+    },
+    {
+     "agent_id": "a0",
+     "side": "buy_no",
+     "quantity": 10,
+     "price_paid": 52
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.4090909090909091,
+     "probability_estimate": 0.4,
+     "action": "buy_no",
+     "price": 53,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "My reports point to YES only 8 of 20 times (about 40%), while the market prices YES at about 47%, suggesting NO is modestly underpriced. I'll add a small NO position with a limit that captures some of that edge.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.5454545454545454,
+     "probability_estimate": 0.55,
+     "action": "buy_yes",
+     "price": 50,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "My reports split 11 YES vs 9 NO, implying roughly 55% YES under a simple reading, while the market clears at 47 cents YES. Buying YES at 50 cents offers positive expected value given my estimate, and I already hold 36 YES shares, so I'll add a modest position.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.5909090909090909,
+     "probability_estimate": 0.6,
+     "action": "buy_yes",
+     "price": 50,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "My reports point 12 of 20 toward YES, a raw estimate of 60%, and with a uniform-ish prior that is roughly my posterior. The market at 47-50 cents is below that, so buying YES at 50 or below has positive expected value; I already hold 78 YES shares, but adding a modest amount still has edge. I'll buy 10 YES at a limit of 50 cents, which costs about $5 of my $61.92 cash.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.3181818181818182,
+     "probability_estimate": 0.3,
+     "action": "buy_no",
+     "price": 53,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "My reports point to YES in 6 of 20 (30%), suggesting the probability of YES is around 0.3, well below the market's 47-50 cent YES price. I already hold 84 NO shares, so buying more NO at 54 cents (or better if available) aligns with my estimate that NO is undervalued relative to my ~70% belief.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.5909090909090909,
+     "probability_estimate": 0.6,
+     "action": "buy_yes",
+     "price": 49,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "My reports lean YES at 12 of 20 (60%), which with a neutral-ish prior suggests a probability around 0.6, above the 47-cent market price. I already hold 75 YES shares, so I'll add modestly at a limit below the current 50-cent quote to capture the perceived edge without overcommitting cash.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.4090909090909091,
+     "probability_estimate": 0.4,
+     "action": "buy_no",
+     "price": 53,
+     "quantity": 15,
+     "parse_ok": true,
+     "reasoning": "My 20 reports split 8 YES and 12 NO, implying roughly a 40% chance of YES, below the market's 47 cent price. I'd buy NO at a limit near the last clearing price of 53 cents to add to my position without overpaying.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 8,
+   "mm_mid_before": 48.0,
+   "quote_yes": 50,
+   "quote_no": 54,
+   "clearing_price": 49,
+   "volume": 28,
+   "best_bid": 50,
+   "best_ask": 46,
+   "fills": [
+    {
+     "agent_id": "a1",
+     "side": "buy_yes",
+     "quantity": 8,
+     "price_paid": 49
+    },
+    {
+     "agent_id": "a4",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 49
+    },
+    {
+     "agent_id": "a3",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 51
+    },
+    {
+     "agent_id": "a5",
+     "side": "buy_no",
+     "quantity": 8,
+     "price_paid": 51
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.4090909090909091,
+     "probability_estimate": 0.41,
+     "action": "buy_no",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "My 8 of 20 reports favor YES, giving a posterior around 41% YES, while the market prices YES at 48%, so NO at ~52 cents looks underpriced. I already hold 75 NO shares and will add to that position with a limit at the last clearing NO price.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.5454545454545454,
+     "probability_estimate": 0.56,
+     "action": "buy_yes",
+     "price": 50,
+     "quantity": 8,
+     "parse_ok": true,
+     "reasoning": "My reports point to YES 11 of 20 times, a raw frequency of 55%, which suggests a probability modestly above the market's 48 cents. I already hold 46 YES shares, so I'll buy a few more YES at the 50-cent quote, staying close to my estimate without overpaying.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.5909090909090909,
+     "probability_estimate": 0.58,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My private reports show 12 of 20 pointing YES, a raw frequency of 60%, which implies a posterior somewhat above 50% but not strongly so. The market clears around 48 cents YES, so buying YES at 50 cents is slightly above my estimate of roughly 0.58-0.6 minus a small cushion; buying YES at or below 50 has modest positive expected value if my estimate is right, but I already hold 88 YES shares and limited cash, so I will hold rather than add exposure.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.3181818181818182,
+     "probability_estimate": 0.3,
+     "action": "buy_no",
+     "price": 54,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "My private reports point to YES only 6 of 20 times (30%), suggesting a YES probability around 0.3, below the market's 48-50 cents. NO at 54 cents is still underpriced relative to my estimate of ~70% for NO, so buying NO is favorable; I already hold 104 NO shares and cash is limited, so I'll buy a modest amount within my cash.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.5909090909090909,
+     "probability_estimate": 0.62,
+     "action": "buy_yes",
+     "price": 50,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "My 12 of 20 YES reports imply roughly a 60-65% posterior for YES, well above the 48-cent market price. I'll add to my YES position at the 50-cent market-maker quote, within the 20-share limit and my cash.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.4090909090909091,
+     "probability_estimate": 0.4,
+     "action": "buy_no",
+     "price": 52,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "My 8 of 20 YES-pointing reports imply roughly a 40% chance of YES, below the market's ~48% clearing price, so NO appears modestly underpriced. I'll add a limit buy on NO at 52 cents, which is near the last clearing level and below the market-maker's 54-cent quote.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 9,
+   "mm_mid_before": 49.0,
+   "quote_yes": 51,
+   "quote_no": 53,
+   "clearing_price": 51,
+   "volume": 30,
+   "best_bid": 51,
+   "best_ask": 48,
+   "fills": [
+    {
+     "agent_id": "a4",
+     "side": "buy_yes",
+     "quantity": 10,
+     "price_paid": 51
+    },
+    {
+     "agent_id": "a1",
+     "side": "buy_yes",
+     "quantity": 10,
+     "price_paid": 51
+    },
+    {
+     "agent_id": "a2",
+     "side": "buy_yes",
+     "quantity": 10,
+     "price_paid": 51
+    },
+    {
+     "agent_id": "a5",
+     "side": "buy_no",
+     "quantity": 10,
+     "price_paid": 49
+    },
+    {
+     "agent_id": "a0",
+     "side": "buy_no",
+     "quantity": 10,
+     "price_paid": 49
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_no",
+     "quantity": 10,
+     "price_paid": 49
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.4090909090909091,
+     "probability_estimate": 0.4,
+     "action": "buy_no",
+     "price": 51,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "My 8-of-20 reports point to NO at roughly 60% confidence, implying a YES probability near 0.40, below the 49-cent market price. The last clearing NO price was 51 cents, so I'll place a modest limit order to add NO shares at that level.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.5454545454545454,
+     "probability_estimate": 0.55,
+     "action": "buy_yes",
+     "price": 51,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "My reports lean slightly toward YES (11 of 20, about 55%), which is a small edge over the market's ~50 cents. I'll add a modest position at the 51 cent market-maker price, keeping risk limited given the thin edge.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.5909090909090909,
+     "probability_estimate": 0.6,
+     "action": "buy_yes",
+     "price": 51,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "My reports point to YES at 12/20 = 60%, a modest signal, and the market at 49-51 cents is roughly consistent with a weak YES lean, so I see slight underpricing of YES. I already hold 88 YES shares; adding more at 51 cents is a small positive-expectation bet given my 0.60 estimate, but I should keep it modest since my edge is small and I have limited cash.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.3181818181818182,
+     "probability_estimate": 0.3,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My private reports show 6 of 20 pointing to YES, so the evidence favors NO (about 30% YES by a simple frequency read, with market at 49). I already hold 124 NO shares; buying more NO at 53 cents is above my estimate of NO value (~70%), so the edge is marginal, and I should hold to avoid overpaying.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.5909090909090909,
+     "probability_estimate": 0.6,
+     "action": "buy_yes",
+     "price": 51,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "My reports lean YES (12 of 20, so about 60% raw), and with a uniform-ish prior the posterior is near 0.6. The market is at 49-51 cents, so buying YES at 51 has a small positive expected value. I already hold 105 YES shares, but this is the final round and the trade is still favorable, so I'll buy a modest quantity.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.4090909090909091,
+     "probability_estimate": 0.41,
+     "action": "buy_no",
+     "price": 52,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "My private reports show 8 of 20 pointing to YES, i.e. 40% YES evidence, implying a probability around 0.4 for YES (with a uniform-ish prior, roughly 9/22 \u2248 0.41). The market is at 49 cents YES, so NO at 51 cents looks slightly underpriced relative to my estimate of ~59% NO. I already hold 68 NO shares; buying more NO at up to 52 cents is a modest positive-expectation trade, and the final round is the last chance to act, so I'll place a limited buy_no order.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "final_price": 51,
+  "final_mm_mid": 52.5,
+  "late_vwap": 48.76047904191617,
+  "total_volume": 330,
+  "rounds_with_trade": 10
+ },
+ "market_maker_profit": 496,
+ "payoffs": {
+  "a0": {
+   "type": "llm",
+   "model": "claude",
+   "final_value": 5650,
+   "profit": -4350,
+   "yes": 0,
+   "no": 85
+  },
+  "a1": {
+   "type": "llm",
+   "model": "claude",
+   "final_value": 13259,
+   "profit": 3259,
+   "yes": 64,
+   "no": 0
+  },
+  "a2": {
+   "type": "llm",
+   "model": "claude",
+   "final_value": 15002,
+   "profit": 5002,
+   "yes": 98,
+   "no": 0
+  },
+  "a3": {
+   "type": "llm",
+   "model": "claude",
+   "final_value": 3656,
+   "profit": -6344,
+   "yes": 0,
+   "no": 124
+  },
+  "a4": {
+   "type": "llm",
+   "model": "claude",
+   "final_value": 15845,
+   "profit": 5845,
+   "yes": 115,
+   "no": 0
+  },
+  "a5": {
+   "type": "llm",
+   "model": "claude",
+   "final_value": 6092,
+   "profit": -3908,
+   "yes": 0,
+   "no": 78
+  }
+ },
+ "composition": "llm_A"
+}

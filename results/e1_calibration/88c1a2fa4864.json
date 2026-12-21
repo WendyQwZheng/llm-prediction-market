@@ -1,0 +1,1361 @@
+{
+ "market_id": "e1_calibration|p=0.05|shipment|positive|llm_A|n=6|seed=0",
+ "config": {
+  "experiment": "e1_calibration",
+  "p_event": 0.05,
+  "agents": [
+   "llm:claude",
+   "llm:claude",
+   "llm:claude",
+   "llm:claude",
+   "llm:claude",
+   "llm:claude"
+  ],
+  "seed": 0,
+  "scenario": "shipment",
+  "frame": "positive",
+  "n_rounds": 10,
+  "n_reports": 20,
+  "starting_cash": 10000,
+  "max_qty": 20,
+  "market_maker": true,
+  "mm_spread": 2,
+  "mm_size": 60,
+  "mm_impact": 0.15,
+  "tags": {
+   "composition": "llm_A",
+   "model_a": "claude",
+   "model_b": null
+  }
+ },
+ "scenario_question": "Will the cargo shipment from Port Aldren arrive on schedule?",
+ "contract_p": 0.05,
+ "signals": [
+  {
+   "n_reports": 20,
+   "yes_reports": 0
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 2
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 2
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 1
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 3
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 1
+  }
+ ],
+ "pooled_posterior_contract": 0.08196721311475409,
+ "event_happened": false,
+ "contract_resolved_yes": false,
+ "rounds": [
+  {
+   "round": 0,
+   "mm_mid_before": 50.0,
+   "quote_yes": 52,
+   "quote_no": 52,
+   "clearing_price": 48,
+   "volume": 60,
+   "best_bid": 48,
+   "best_ask": 48,
+   "fills": [
+    {
+     "agent_id": "mm",
+     "side": "buy_yes",
+     "quantity": 60,
+     "price_paid": 48
+    },
+    {
+     "agent_id": "a4",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 52
+    },
+    {
+     "agent_id": "a2",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 52
+    },
+    {
+     "agent_id": "a1",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 52
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.045454545454545456,
+     "probability_estimate": 0.05,
+     "action": "buy_no",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 of my reports indicate the shipment arrives late, and 0 point to on-schedule, so the evidence strongly favors NO. My estimate that it arrives on schedule is low, around 5%, implying NO is worth roughly 95 cents, well above the 52 cent quote.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.13636363636363635,
+     "probability_estimate": 0.1,
+     "action": "buy_no",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Of 20 independent reports, only 2 point to on-schedule arrival and 18 point to late, so the evidence strongly favors NO. My estimated probability of on-time arrival is around 10%, far below the 52 cent YES price, so buying NO at 52 cents (implied ~48% for NO, versus my ~90% estimate) is a good value.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.13636363636363635,
+     "probability_estimate": 0.1,
+     "action": "buy_no",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Only 2 of 20 reports point to on-schedule arrival, so the evidence strongly favors late arrival; my estimate of YES is about 10%. At 52 cents for YES, that's far overpriced, while buying NO at 52 cents pays $1 if late with probability ~90%, giving strong positive expected value.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.08,
+     "action": "buy_no",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Only 1 of 20 reports points to on-schedule arrival, so the evidence strongly suggests the shipment will arrive late. My probability of YES (on schedule) is about 0.05-0.10, far below the 52 cent price, so buying NO at 52 cents is attractive.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.18181818181818182,
+     "probability_estimate": 0.15,
+     "action": "buy_no",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Only 3 of 20 independent reports point to on-schedule arrival, so the evidence strongly favors a late shipment. At a 52-cent NO price, the implied probability of NO is well below my estimate of roughly 85%, so buying NO has positive expected value.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.1,
+     "action": "buy_no",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Only 1 of 20 reports points to on-schedule arrival, so the evidence strongly suggests the shipment will arrive late. Given that, my probability of YES (on schedule) is low, around 10%, and buying NO at 52 cents is very attractive.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 1,
+   "mm_mid_before": 39.0,
+   "quote_yes": 41,
+   "quote_no": 63,
+   "clearing_price": 37,
+   "volume": 60,
+   "best_bid": 37,
+   "best_ask": 37,
+   "fills": [
+    {
+     "agent_id": "mm",
+     "side": "buy_yes",
+     "quantity": 60,
+     "price_paid": 37
+    },
+    {
+     "agent_id": "a0",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 63
+    },
+    {
+     "agent_id": "a5",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 63
+    },
+    {
+     "agent_id": "a1",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 63
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.045454545454545456,
+     "probability_estimate": 0.05,
+     "action": "buy_no",
+     "price": 63,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "My reports are 0 of 20 pointing to on-schedule, all 20 pointing to late, so the evidence strongly favors NO (late). Market YES price is 48 cents, and buying YES at 41 cents would be overpaying relative to my estimate, but buying NO at 63 cents or less is attractive given my belief that NO is very likely true.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.13636363636363635,
+     "probability_estimate": 0.15,
+     "action": "buy_no",
+     "price": 63,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Only 2 of 20 independent reports indicate on-time arrival, implying a low YES probability well below the market's 48 cents. NO at 63 cents is underpriced relative to my estimate of roughly 85% for NO, so I'll add to my NO position.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.13636363636363635,
+     "probability_estimate": 0.12,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "18 of 20 reports point to late arrival, implying a YES probability around 0.12, well below the 41 cent YES price. I already hold 20 NO shares, the maximum size, so I will hold rather than buy more.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.13,
+     "action": "buy_no",
+     "price": 63,
+     "quantity": 15,
+     "parse_ok": true,
+     "reasoning": "Only 1 of 20 reports indicates on-time arrival, so my estimate for YES is about 0.13, far below the 41-cent YES quote and the 48-cent last price. NO at 63 cents is modestly underpriced relative to my estimate of about 0.87, so I'll buy NO.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.18181818181818182,
+     "probability_estimate": 0.17,
+     "action": "buy_no",
+     "price": 63,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Of 20 reports, 3 point to on-schedule and 17 to late, so the evidence favors late; a fair YES probability is around 0.15-0.2. The market is at 48 cents YES, so NO at 52 cents is underpriced relative to my estimate; buying NO at up to 63 cents is attractive, and the current NO quote of 63 is acceptable. I already hold 20 NO shares, so I'll add more to the max order size of 20.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.08,
+     "action": "buy_no",
+     "price": 63,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Only 1 of 20 reports says on-schedule, so the evidence strongly points to late arrival; my estimate of YES (on schedule) is about 0.05-0.10. Buying YES at 41 cents would be overpriced relative to that, while buying NO at 63 cents is cheaper than my ~0.92 estimate of NO, so buying NO is attractive up to around 85 cents.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "mm_mid_before": 28.0,
+   "quote_yes": 30,
+   "quote_no": 74,
+   "clearing_price": 26,
+   "volume": 60,
+   "best_bid": 26,
+   "best_ask": 26,
+   "fills": [
+    {
+     "agent_id": "mm",
+     "side": "buy_yes",
+     "quantity": 60,
+     "price_paid": 26
+    },
+    {
+     "agent_id": "a3",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 74
+    },
+    {
+     "agent_id": "a1",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 74
+    },
+    {
+     "agent_id": "a5",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 74
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.045454545454545456,
+     "probability_estimate": 0.05,
+     "action": "buy_no",
+     "price": 63,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 of my reports point to late arrival, implying a YES (on-schedule) probability near 5%, far below the market's last price of 37 cents. NO shares are therefore underpriced at the last clearing price of 63 cents, so I'll add to my NO position.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.13636363636363635,
+     "probability_estimate": 0.12,
+     "action": "buy_no",
+     "price": 74,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Only 2 of 20 reports point to on-schedule arrival, so the posterior probability of YES is low, roughly 10-15%. The market YES price of 37 cents overstates YES, and the quoted YES at 30 cents is still above my estimate, but buying NO at 74 cents is also above my implied NO value of about 85-90 cents, so buying NO at 74 is attractive. I already hold 40 NO shares; I'll add up to the 20-share max at the 74-cent quote, which is well under my fair value.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.13636363636363635,
+     "probability_estimate": 0.1,
+     "action": "buy_no",
+     "price": 63,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "With 18 of 20 reports indicating late arrival, my posterior probability that the shipment arrives on schedule is roughly 10%, well below the market's 37 cents YES price. I already hold 20 NO shares, and I'd add more only at a price near the last clearing level (63 cents), not the 74 cent market-maker quote.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.12,
+     "action": "buy_no",
+     "price": 74,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Of 20 reports, 19 indicate late, only 1 on schedule. Under a symmetric noisy-signal model, the posterior probability of on-schedule is very low, roughly 5% or less depending on the report reliability. The YES price of 30 cents overstates the YES probability, so buying NO at 74 cents is the better trade, though I'll cap my limit at the posted price to avoid overpaying.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.18181818181818182,
+     "probability_estimate": 0.15,
+     "action": "buy_no",
+     "price": 72,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "Of 20 reports, 3 point to on-schedule and 17 to late, so the evidence strongly suggests the shipment arrives late; my estimate of YES (on schedule) is about 0.15. At a YES price of 30 cents, buying YES has negative expected value, while NO at 74 cents or lower is attractive since my NO probability is about 0.85. I already hold 20 NO shares, so I'll add more NO only if the price is favorable; the market quote of 74 cents for NO is slightly below my fair value, so I'll bid a bit below that to capture edge.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.08,
+     "action": "buy_no",
+     "price": 74,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Of 20 reports, 19 point to late arrival, so the posterior probability of on-time arrival is high-ish but clearly below 50%, roughly 5-10% under a simple likelihood model. The market YES price of 30 cents overstates YES probability relative to my estimate, so buying NO is attractive; I already hold 20 NO shares, and the NO ask at 74 cents is above my estimated value of ~92 cents, so buying more NO at 74 is good value. I'll buy 20 more NO shares at a limit of 74 cents, within the max order size.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "mm_mid_before": 17.0,
+   "quote_yes": 19,
+   "quote_no": 85,
+   "clearing_price": 15,
+   "volume": 20,
+   "best_bid": 19,
+   "best_ask": 15,
+   "fills": [
+    {
+     "agent_id": "a3",
+     "side": "buy_yes",
+     "quantity": 5,
+     "price_paid": 15
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_yes",
+     "quantity": 15,
+     "price_paid": 15
+    },
+    {
+     "agent_id": "a0",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 85
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.045454545454545456,
+     "probability_estimate": 0.02,
+     "action": "buy_no",
+     "price": 85,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 of my reports point to late arrival, implying a YES probability near 2%, far below the 19 cent YES quote. Buying NO at 85 cents offers positive expected value against my ~98 cent estimate of NO's payout.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.13636363636363635,
+     "probability_estimate": 0.12,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My private reports strongly favor 'arrives late' (18 of 20), implying a YES (on schedule) probability around 10%. The YES price of 26 cents overstates the chance of on-schedule arrival, and buying YES at the 19-cent quote is cheap relative to my estimate, but my estimate says YES is worth far less than 19 cents, so I should not buy YES; I already hold 60 NO shares, and buying more NO at 85 cents is above my value per share, so I hold.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.13636363636363635,
+     "probability_estimate": 0.1,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "With 18 of 20 reports indicating late arrival, my probability of on-time arrival is about 10%, below the 19-cent YES quote, so buying YES is unprofitable. Buying additional NO at 85 cents offers little edge over my roughly 90-cent valuation, so I'll hold my existing NO position.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.1,
+     "action": "buy_yes",
+     "price": 19,
+     "quantity": 5,
+     "parse_ok": true,
+     "reasoning": "Only 1 of 20 reports points to on-schedule arrival, so the evidence strongly suggests the shipment will arrive late (NO). Current YES price of 26 cents overstates YES probability relative to my estimate of roughly 5-10%, and I already hold 20 NO shares. Buying YES at 19 cents would be underpriced relative to my estimate, so I'll buy YES at up to 19 cents for a modest position.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.18181818181818182,
+     "probability_estimate": 0.17,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "Of 20 reports, 3 point to on-schedule and 17 to late, so the evidence strongly favors NO (late). A fair YES probability is roughly 0.15 to 0.2, and the YES quote at 19 cents is near or slightly above that, so buying YES is not attractive. I already hold 20 NO shares; the NO price of 85 cents is above my estimated value of about 80-85, so buying more NO is roughly break-even at best. Holding is the prudent choice.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.05,
+     "action": "buy_no",
+     "price": 78,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Only 1 of 20 reports says on-schedule, so the posterior probability of YES (on schedule) is very low, roughly 5% or less given a symmetric-likelihood model. The YES price of 26 cents overstates YES probability, so buying NO is favorable; current NO quote at 85 cents is above the 74 cent last price, so I should try to buy NO at or below my valuation, or hold. Buying more NO at 74-ish cents would be profitable, but I can only use limit orders at my bid; I'll bid for NO at 78 cents for 20 shares, which is well below my ~95% fair value for NO.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "mm_mid_before": 12.75,
+   "quote_yes": 15,
+   "quote_no": 89,
+   "clearing_price": 11,
+   "volume": 22,
+   "best_bid": 11,
+   "best_ask": 11,
+   "fills": [
+    {
+     "agent_id": "mm",
+     "side": "buy_yes",
+     "quantity": 22,
+     "price_paid": 11
+    },
+    {
+     "agent_id": "a0",
+     "side": "buy_no",
+     "quantity": 12,
+     "price_paid": 89
+    },
+    {
+     "agent_id": "a5",
+     "side": "buy_no",
+     "quantity": 10,
+     "price_paid": 89
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.045454545454545456,
+     "probability_estimate": 0.03,
+     "action": "buy_no",
+     "price": 89,
+     "quantity": 12,
+     "parse_ok": true,
+     "reasoning": "My reports are 0 of 20 pointing to on-schedule, i.e., all 20 indicate late, so the probability of YES (on schedule) is very low. YES is priced at 15 cents, which overstates the chance of on-schedule arrival relative to my evidence, so I should not buy YES; I already hold NO shares and could add more at 85 cents if available, but current NO quote is 89 cents, which is above my estimate's worth only if I expect the price to rise to near 100, which it should given strong evidence. Buying NO at 89 cents with a fair value near 97+ is attractive, so I'll buy up to a moderate quantity within my cash limit.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.13636363636363635,
+     "probability_estimate": 0.13,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "18 of 20 reports point to late arrival, implying roughly a 10-15% chance of on-schedule arrival, which is close to the current YES price of 15 cents. With no clear mispricing relative to my estimate and my existing 60 NO shares already positioned, I see no profitable trade this round.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.13636363636363635,
+     "probability_estimate": 0.1,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "Only 2 of 20 reports point to on-schedule arrival, so I estimate about a 10% chance of YES. The current YES price of 15 cents overvalues YES relative to that, and NO at 89 cents exceeds my valuation of roughly 90 cents only marginally, so I'll hold my existing 20 NO shares rather than pay up.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.08,
+     "action": "buy_no",
+     "price": 88,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "Only 1 of 20 reports says on-schedule, so the likelihood of YES is low; with a plausible prior, posterior YES probability is around 5-10%. At a YES price of 15 cents, buying YES is overpriced; NO at 85 cents (quoted 89) is a reasonable bet since NO should pay out at ~90-95%. I'll buy NO at up to 88 cents, a modest size given limited cash.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.18181818181818182,
+     "probability_estimate": 0.15,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My 3-of-20 'on schedule' reports imply roughly a 15% chance of YES, which matches the current 15-cent YES price, so there is no clear edge. Buying NO at 89 cents would be overpaying relative to my estimate of about 85 cents, so I will hold my existing 20 NO shares.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.06,
+     "action": "buy_no",
+     "price": 89,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "19 of 20 independent reports point to late arrival, implying a low probability of on-time arrival (around 5-6%). The NO price of 85-89 cents is below my estimated value of about 94 cents, so buying more NO has positive expected value.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 5,
+   "mm_mid_before": 7.7,
+   "quote_yes": 10,
+   "quote_no": 94,
+   "clearing_price": 10,
+   "volume": 25,
+   "best_bid": 10,
+   "best_ask": 10,
+   "fills": [
+    {
+     "agent_id": "a3",
+     "side": "buy_yes",
+     "quantity": 5,
+     "price_paid": 10
+    },
+    {
+     "agent_id": "a0",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 10
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_no",
+     "quantity": 25,
+     "price_paid": 90
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.045454545454545456,
+     "probability_estimate": 0.5,
+     "action": "buy_yes",
+     "price": 10,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "My 20 reports split evenly between on-schedule and late, so I estimate roughly a 50% chance of YES, far above the 11-cent market price. Buying YES at 10 cents offers a large positive expected value, so I'll take the maximum size.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.13636363636363635,
+     "probability_estimate": 0.11,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "Of 20 reports, 18 indicate late and 2 on schedule, so my posterior that the shipment arrives on schedule is roughly 0.10 or so, consistent with the 11 cent market price. I already hold 60 NO shares, bought cheaply earlier; buying YES at 10 cents is slightly better than my estimate would justify, so I should hold rather than add positions.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.13636363636363635,
+     "probability_estimate": 0.04,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "Eighteen of twenty reports indicate late, implying a strong probability that the shipment is late and the YES outcome is unlikely, which is consistent with my existing 20 NO shares. The current NO price of about 89 cents leaves little edge, and the market-maker quote at 94 cents is worse than the recent clearing price, so I will hold.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.08,
+     "action": "buy_yes",
+     "price": 10,
+     "quantity": 5,
+     "parse_ok": true,
+     "reasoning": "Of 20 reports, only 1 says on schedule and 19 say late, so the sample strongly suggests the shipment arrives late, implying YES (on schedule) is unlikely. Using a simple likelihood ratio with a modest prior, the probability of on-time arrival is roughly 5-10%. The YES price of 10 cents is about fair to slightly cheap relative to my estimate, so buying YES at 10 is marginally positive EV; I'll buy a small amount.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.18181818181818182,
+     "probability_estimate": 0.15,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My reports point strongly to NO: 17 of 20 say late, implying roughly a 15% chance of on-schedule arrival under a symmetric reading, and the market at 11 cents YES is already pricing near that. I already hold 20 NO shares; buying more NO at 94 cents is above my estimated value of ~85 cents, so I should not add. Holding is the disciplined choice here.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.05,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "With only 1 of 20 reports pointing to on-schedule arrival, my estimate of YES is about 5%, and the market at 11 cents is already close to that. Buying NO at 94 cents offers negligible edge, and buying YES at 10 cents would be a bet against my own estimate, so I will hold my existing 50 NO shares.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 6,
+   "mm_mid_before": 13.75,
+   "quote_yes": 16,
+   "quote_no": 88,
+   "clearing_price": 12,
+   "volume": 25,
+   "best_bid": 12,
+   "best_ask": 12,
+   "fills": [
+    {
+     "agent_id": "mm",
+     "side": "buy_yes",
+     "quantity": 25,
+     "price_paid": 12
+    },
+    {
+     "agent_id": "a3",
+     "side": "buy_no",
+     "quantity": 5,
+     "price_paid": 88
+    },
+    {
+     "agent_id": "a0",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 88
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.045454545454545456,
+     "probability_estimate": 0.03,
+     "action": "buy_no",
+     "price": 88,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "My private reports are 0 of 20 pointing to on-schedule, so the evidence strongly suggests the shipment arrives late, roughly 50/50 prior with all evidence favoring NO (on schedule is NO... wait, the question asks if it arrives on schedule: YES = on schedule). Reports are 0/20 on-schedule, implying YES is very unlikely, so probability YES is near 0.02. YES at 16 cents is overpriced relative to that; buying NO at 88 cents yields little upside but is still below my estimate of ~0.98 value, so buying NO is favorable. I already hold 52 NO shares, so I'll add a modest amount within cash limits: 20 shares at 88 cents costs $17.60, affordable with $57.72.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.13636363636363635,
+     "probability_estimate": 0.12,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My reports point strongly to late (18 of 20 late, so roughly 0.9 likelihood of late, implying YES on-schedule probability around 0.1-0.15). The market at 10 cents YES is roughly consistent, but I already hold 60 NO shares and the YES price at 10 is near my estimate; buying more NO at 88 is slightly overpriced relative to my ~88-90% NO estimate, so I'll hold.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.13636363636363635,
+     "probability_estimate": 0.12,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My reports point strongly to late (18 of 20 indicate late, implying roughly 90% late under a symmetric noise model, so P(YES on-schedule) around 0.1). Market YES at 10 cents roughly matches my estimate, and I already hold 20 NO shares, so buying more NO at 88 cents offers little edge beyond what the price implies; I'll hold.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.07,
+     "action": "buy_no",
+     "price": 88,
+     "quantity": 5,
+     "parse_ok": true,
+     "reasoning": "Only 1 of 20 reports says on schedule, so the posterior that the shipment arrives on schedule (YES) is low, roughly 5-10%. The YES price is 10 cents, close to my estimate, so there is little edge; buying NO at 88 is also near fair value (NO worth ~90-95%). A small NO purchase at a favorable price captures slight edge without overpaying.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.18181818181818182,
+     "probability_estimate": 0.13,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My reports point strongly to late (17 of 20, about 85%), and the market at 10 cents YES implies a similar view, so YES at 16 is overpriced relative to my estimate. I already hold 20 NO shares, which is consistent with my view; buying more NO at 88 cents is roughly fair-to-slightly-expensive given my ~85-88% estimate, so the edge is thin and I should hold rather than pay up.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.05,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "Only 1 of 20 reports says on-schedule, so the evidence strongly points to late arrival; my estimate that the shipment arrives on schedule is about 5%. The YES price of 10 cents is already close to that, and buying YES at 16 cents would have negative expected value. I already hold 50 NO shares, and buying more NO at 88 cents has only a small edge over the implied ~95% NO probability, so I'll hold to preserve cash.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 7,
+   "mm_mid_before": 8.25,
+   "quote_yes": 10,
+   "quote_no": 94,
+   "clearing_price": 10,
+   "volume": 20,
+   "best_bid": 10,
+   "best_ask": 10,
+   "fills": [
+    {
+     "agent_id": "a0",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 10
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 90
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.045454545454545456,
+     "probability_estimate": 0.5,
+     "action": "buy_yes",
+     "price": 10,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "My reports are split 20 to 20, so the evidence is balanced and my estimate of YES (on schedule) should be about 50%. The market prices YES at 12 cents, far below that, so YES shares look underpriced to me, and buying YES at 10 cents offers strong positive expected value.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.13636363636363635,
+     "probability_estimate": 0.12,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My reports point strongly to late (18 of 20), implying a YES (on schedule) probability around 10%, which is roughly the current YES price of 12 cents, so there's little edge. Buying YES at 10 cents would be a modest positive-EV bet by my estimate of about 10-12%, but the edge is thin; I already hold 60 NO shares, so I'll hold rather than add risk.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.13636363636363635,
+     "probability_estimate": 0.09,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "Reports point strongly to late: 18 of 20 indicate late, implying a posterior YES probability around 10% or lower with a uniform-ish prior. YES at 10 cents is roughly fair to slightly cheap relative to my estimate, so buying YES has modest edge but small; I already hold 20 NO shares at 88 cents, and the market is at 12 cents YES, so NO is fairly priced. Buying more YES at 10 cents when my estimate is ~8-10% is marginal; I'll hold to avoid overpaying.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.08,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My reports point strongly to 'arrives late' (19 of 20), implying a low probability of on-schedule arrival, roughly 0.05-0.10 after accounting for noise. YES at 10 cents is cheap relative to that, but I already hold 10 YES and 25 NO; the NO side at 88-94 cents is what the market is pricing, and my estimate suggests NO is fairly valued or slightly underpriced at the current clearing level. Buying more NO at 94 cents offers little edge, so I'll hold.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.18181818181818182,
+     "probability_estimate": 0.15,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My reports point strongly to late: 17 of 20 say late, so the posterior that the shipment arrives on schedule is low, roughly 0.15 or below. YES is priced at 10-12 cents, which is roughly in line with or slightly above my estimate, so buying YES is not attractive; NO at 88-94 cents is already priced high relative to my estimate of ~85%. I already hold 20 NO shares; the best move is to hold and avoid overpaying.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.05,
+     "action": "buy_no",
+     "price": 90,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Of 20 reports, only 1 says on schedule and 19 say late, so the evidence strongly favors NO; a reasonable posterior for YES is around 5%, well below the 12-cent YES price. I already hold 50 NO shares, and NO at 88 cents (or 94 offered) is still underpriced relative to my estimate, so I'll add more NO at a limit that captures value without overpaying.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 8,
+   "mm_mid_before": 13.0,
+   "quote_yes": 15,
+   "quote_no": 89,
+   "clearing_price": 11,
+   "volume": 41,
+   "best_bid": 11,
+   "best_ask": 11,
+   "fills": [
+    {
+     "agent_id": "mm",
+     "side": "buy_yes",
+     "quantity": 41,
+     "price_paid": 11
+    },
+    {
+     "agent_id": "a2",
+     "side": "buy_no",
+     "quantity": 1,
+     "price_paid": 89
+    },
+    {
+     "agent_id": "a0",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 89
+    },
+    {
+     "agent_id": "a3",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 89
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.045454545454545456,
+     "probability_estimate": 0.03,
+     "action": "buy_no",
+     "price": 89,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "My reports are 0 of 20 pointing to on-schedule, so all 20 point to late; this is strong evidence the shipment arrives late. The market YES price of 10 cents undervalues nothing from my side since I believe YES (on schedule) is very unlikely, so I should buy NO, which is priced around 90 cents; I'll place a limit below the current NO quote to try to capture value.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.13636363636363635,
+     "probability_estimate": 0.12,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My reports point strongly to late arrival (18 of 20 say late), implying a posterior YES probability around 0.1 or lower given a symmetric noisy-signal model. The YES price of 10-15 cents roughly matches this, so buying YES is not clearly profitable; NO at 89-90 cents is near fair but offers little edge, and I already hold 60 NO shares. Holding avoids overpaying.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.13636363636363635,
+     "probability_estimate": 0.03,
+     "action": "buy_no",
+     "price": 89,
+     "quantity": 1,
+     "parse_ok": true,
+     "reasoning": "My reports give 2/20 YES, a strong signal toward late (likelihood ratio favoring NO heavily), so the posterior probability of on-schedule arrival is very low, around 2-3%. The YES price of 10-15 cents is roughly fair or slightly above my estimate, so buying YES is not attractive; NO at 89 cents is worth about 97-98 cents to me, so buying NO at up to ~89 is profitable. I already hold 20 NO shares; adding more at 89 cents is a modest edge, and I have $89.60 cash, enough to buy 1 share at 89 cents, but the max useful is limited by cash. I'll bid for NO at a limit of 89 cents for 1 share, staying within budget.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.05,
+     "action": "buy_no",
+     "price": 89,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Of 20 reports, 19 point to late, so the posterior that the shipment arrives on schedule is very low, around 5%. YES at 10-15 cents is overpriced relative to my estimate, while NO at 89 cents is cheap relative to my ~95% confidence in NO. Buying NO at up to 89 cents for a meaningful quantity has positive expected value.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.18181818181818182,
+     "probability_estimate": 0.15,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My reports point strongly to late arrival: 17 of 20 say late, so my estimate of YES (on schedule) is about 0.15 with a sharp likelihood ratio. The YES price is 10-15 cents, close to my estimate, so buying YES is not clearly profitable; I already hold 20 NO shares at a cost that makes them worth holding. Buying more NO at 89 cents offers little edge and risks cash, so I will hold.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.08,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My private evidence is 1 of 20 reports pointing to on-schedule, so the likelihood favors late heavily; a naive estimate is around 5-10% YES. The market at 10 cents YES is roughly consistent with my view, and I already hold 50 NO shares, so I should avoid overpaying for YES and can consider adding NO only if cheap enough. NO at 89 cents is not attractive relative to my ~91-95% belief in NO, so I'll hold.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 9,
+   "mm_mid_before": 4.8500000000000005,
+   "quote_yes": 7,
+   "quote_no": 97,
+   "clearing_price": 7,
+   "volume": 25,
+   "best_bid": 7,
+   "best_ask": 7,
+   "fills": [
+    {
+     "agent_id": "a2",
+     "side": "buy_yes",
+     "quantity": 5,
+     "price_paid": 7
+    },
+    {
+     "agent_id": "a4",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 7
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_no",
+     "quantity": 25,
+     "price_paid": 93
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.045454545454545456,
+     "probability_estimate": 0.03,
+     "action": "buy_no",
+     "price": 89,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "My 20 reports all point to 'late' and none to 'on schedule', so the evidence strongly favors NO (arrives late). The market YES price of 11 cents roughly reflects this, but my own evidence suggests a YES probability near zero, so YES shares at 7 cents are overpriced relative to their chance of paying out; NO shares at 89 cents or less are the better buy. Buying more NO at the current 89-cent level is still underpriced relative to my estimate, and I have cash of $20.32, so I can buy about 20 shares at up to 89 cents (about $17.80).",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.13636363636363635,
+     "probability_estimate": 0.05,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "Reports strongly favor 'late' (18 of 20), implying a low probability of on-schedule arrival, consistent with my existing 60 NO shares. The market price of 11 cents for YES is already close to my estimate, and the available quotes (YES at 7 cents, NO at 97 cents) offer no clearly positive expected value given my limited cash.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.13636363636363635,
+     "probability_estimate": 0.1,
+     "action": "buy_yes",
+     "price": 7,
+     "quantity": 5,
+     "parse_ok": true,
+     "reasoning": "With 2 of 20 reports pointing to on-schedule, a rough Bayesian estimate puts YES (on schedule) at roughly 10%, close to the market's 11 cents. I already hold 21 NO shares; the NO side at 89 cents is roughly fair to slightly favorable versus my estimate, but buying more NO at 97 cents offers no edge. Buying YES at 7 cents would be favorable only if my probability exceeds 7%, which it roughly does, so a small YES buy has positive expected value, though it is marginal. I'll buy a modest amount of YES at 7 cents.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.05,
+     "action": "buy_no",
+     "price": 89,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Only 1 of 20 reports indicates on-time arrival, implying a posterior YES probability near 5%, well below the 11 cent market price. NO shares are underpriced relative to this estimate, so I'll buy more NO.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.18181818181818182,
+     "probability_estimate": 0.15,
+     "action": "buy_yes",
+     "price": 7,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Only 3 of 20 independent reports indicate on-schedule arrival, implying roughly a 15% chance of YES. The market-maker's YES offer at 7 cents is below that estimate, so buying YES has positive expected value.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "claude",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.07,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "My reports point strongly to late (19 of 20), implying a YES (on schedule) probability around 5-10%, below the market's 11 cents. I already hold 50 NO shares; buying more NO at 89 cents or better is not offered (NO quote is 97), so I should avoid overpaying. Best to hold this round given the current NO price of 97 cents is above my value.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "final_price": 7,
+  "final_mm_mid": 10.75,
+  "late_vwap": 10.117647058823529,
+  "total_volume": 358,
+  "rounds_with_trade": 10
+ },
+ "market_maker_profit": -7253,
+ "payoffs": {
+  "a0": {
+   "type": "llm",
+   "model": "claude",
+   "final_value": 11232,
+   "profit": 1232,
+   "yes": 40,
+   "no": 92
+  },
+  "a1": {
+   "type": "llm",
+   "model": "claude",
+   "final_value": 12220,
+   "profit": 2220,
+   "yes": 0,
+   "no": 60
+  },
+  "a2": {
+   "type": "llm",
+   "model": "claude",
+   "final_value": 10936,
+   "profit": 936,
+   "yes": 5,
+   "no": 21
+  },
+  "a3": {
+   "type": "llm",
+   "model": "claude",
+   "final_value": 10675,
+   "profit": 675,
+   "yes": 10,
+   "no": 45
+  },
+  "a4": {
+   "type": "llm",
+   "model": "claude",
+   "final_value": 10820,
+   "profit": 820,
+   "yes": 20,
+   "no": 20
+  },
+  "a5": {
+   "type": "llm",
+   "model": "claude",
+   "final_value": 11370,
+   "profit": 1370,
+   "yes": 0,
+   "no": 50
+  }
+ },
+ "composition": "llm_A"
+}

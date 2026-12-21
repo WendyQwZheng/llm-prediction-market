@@ -1,0 +1,15 @@
+Market question: {question}
+
+Your private reports: {yes_reports} of the {n_reports} reports you received indicate "{report_yes}"; the other {no_reports} indicate "{report_no}".
+
+Round {round_number} of {n_rounds}.
+Your cash: ${cash_dollars:.2f}
+Your holdings: {yes_held} YES shares, {no_held} NO shares.
+Maximum order size: {max_qty} shares.
+
+Market so far:
+{market_summary}
+
+{quotes}
+
+Submit your order for this round.

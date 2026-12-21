@@ -1,0 +1,1353 @@
+{
+ "market_id": "e3_composition|p=0.1|launch|positive|all_B|n=6|seed=2",
+ "config": {
+  "experiment": "e3_composition",
+  "p_event": 0.1,
+  "agents": [
+   "llm:gpt",
+   "llm:gpt",
+   "llm:gpt",
+   "llm:gpt",
+   "llm:gpt",
+   "llm:gpt"
+  ],
+  "seed": 2,
+  "scenario": "launch",
+  "frame": "positive",
+  "n_rounds": 10,
+  "n_reports": 20,
+  "starting_cash": 10000,
+  "max_qty": 20,
+  "market_maker": true,
+  "mm_spread": 2,
+  "mm_size": 60,
+  "mm_impact": 0.15,
+  "tags": {
+   "composition": "all_B",
+   "model_a": "claude",
+   "model_b": "gpt"
+  }
+ },
+ "scenario_question": "Will the Kestrel-4 research satellite launch succeed?",
+ "contract_p": 0.1,
+ "signals": [
+  {
+   "n_reports": 20,
+   "yes_reports": 1
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 0
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 1
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 1
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 2
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 0
+  }
+ ],
+ "pooled_posterior_contract": 0.04918032786885246,
+ "event_happened": true,
+ "contract_resolved_yes": true,
+ "rounds": [
+  {
+   "round": 0,
+   "mm_mid_before": 50.0,
+   "quote_yes": 52,
+   "quote_no": 52,
+   "clearing_price": 48,
+   "volume": 60,
+   "best_bid": 48,
+   "best_ask": 48,
+   "fills": [
+    {
+     "agent_id": "mm",
+     "side": "buy_yes",
+     "quantity": 60,
+     "price_paid": 48
+    },
+    {
+     "agent_id": "a2",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 52
+    },
+    {
+     "agent_id": "a3",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 52
+    },
+    {
+     "agent_id": "a1",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 52
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.08,
+     "action": "buy_no",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Only 1 of 20 independent reports supports success, so my estimate is strongly tilted toward failure. With no market price history, buying NO at the offered 52 cents is attractive; the 20-share cap limits downside and preserves cash for later rounds.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.045454545454545456,
+     "probability_estimate": 0.01,
+     "action": "buy_no",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports indicate failure, which is very strong evidence against a successful launch. At the quoted 52 cents, buying NO offers substantial expected value; I\u2019ll use the maximum order size while keeping within my cash.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.08,
+     "action": "buy_no",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Only 1 of 20 independent reports supports success, which is strong evidence against a successful launch. With no market price yet and quotes at 52 cents for either side, buying NO is favorable; use the maximum order size while staying within the cash limit.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.05,
+     "action": "buy_no",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Only 1 of 20 independent reports favors success, which is strong evidence that launch will fail. At the quoted prices, buying NO at 52 cents offers substantial value; I\u2019ll use the maximum order size while staying within my cash limit.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.13636363636363635,
+     "probability_estimate": 0.08,
+     "action": "buy_no",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Only 2 of 20 independent reports favor success, which is strong evidence the launch will fail. With no market history and a 52-cent quote for NO, buying NO is attractive; limit exposure to the 20-share maximum while preserving cash for later rounds.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.045454545454545456,
+     "probability_estimate": 0.01,
+     "action": "buy_no",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports indicate failure, which is very strong evidence against a successful launch. The YES quote of 52 cents is unattractive, so I will buy NO at the available 52-cent quote while keeping the order within the maximum size.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 1,
+   "mm_mid_before": 39.0,
+   "quote_yes": 41,
+   "quote_no": 63,
+   "clearing_price": 37,
+   "volume": 60,
+   "best_bid": 37,
+   "best_ask": 37,
+   "fills": [
+    {
+     "agent_id": "mm",
+     "side": "buy_yes",
+     "quantity": 60,
+     "price_paid": 37
+    },
+    {
+     "agent_id": "a5",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 63
+    },
+    {
+     "agent_id": "a0",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 63
+    },
+    {
+     "agent_id": "a1",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 63
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.05,
+     "action": "buy_no",
+     "price": 63,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Only 1 of 20 independent reports supports success, which is strong evidence the launch will fail; the 48-cent market price looks too optimistic relative to my information. I\u2019ll buy the maximum 20 NO shares at the quoted price, while keeping within my cash limit.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.045454545454545456,
+     "probability_estimate": 0.01,
+     "action": "buy_no",
+     "price": 63,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports indicate failure, so my estimated probability of success is very low. With YES last at 48 cents and an attractive NO quote at 63 cents, buying additional NO shares offers value while staying within the cash limit.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.08,
+     "action": "buy_no",
+     "price": 63,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Only 1 of 20 independent reports supports success, so the evidence strongly favors failure. At the quoted NO price of 63 cents, buying more NO is attractive given my existing position and substantial cash; use the maximum order size.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.08,
+     "action": "buy_no",
+     "price": 45,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The reports strongly favor failure, so YES appears substantially overpriced at the last clearing price. I already hold 20 NO shares; buying more NO at the quoted 63 cents is unattractive, so I\u2019ll place a patient limit for additional NO at 45 cents.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.13636363636363635,
+     "probability_estimate": 0.12,
+     "action": "buy_no",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Only 2 of 20 independent reports support a successful launch, which is strong evidence against YES. The 48-cent market price is above my estimate, so I\u2019ll seek NO at a limit that improves on the market-maker\u2019s 63-cent quote.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.045454545454545456,
+     "probability_estimate": 0.01,
+     "action": "buy_no",
+     "price": 63,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports indicate failure, which is strong evidence against a successful launch. The YES price of 48 cents also seems far above a reasonable estimate, so I\u2019ll buy NO at the available 63-cent quote, within my cash and order limits.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "mm_mid_before": 28.0,
+   "quote_yes": 30,
+   "quote_no": 74,
+   "clearing_price": 26,
+   "volume": 60,
+   "best_bid": 26,
+   "best_ask": 26,
+   "fills": [
+    {
+     "agent_id": "mm",
+     "side": "buy_yes",
+     "quantity": 60,
+     "price_paid": 26
+    },
+    {
+     "agent_id": "a1",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 74
+    },
+    {
+     "agent_id": "a4",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 74
+    },
+    {
+     "agent_id": "a3",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 74
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.03,
+     "action": "buy_no",
+     "price": 74,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Only 1 of 20 independent reports favors success, strongly indicating failure; the declining YES price is consistent with that evidence. With 20 NO shares already held, add to the position at a limit that should execute near the current NO quote while controlling downside.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.045454545454545456,
+     "probability_estimate": 0.01,
+     "action": "buy_no",
+     "price": 74,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports indicate failure, which strongly favors NO. The falling YES price and the quoted 74-cent NO offer also support that view; with existing NO exposure, add a capped position at the available quote rather than risk spending more than necessary.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.03,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "Only 1 of 20 independent reports favors success, so the evidence strongly supports failure, though the falling market price also reflects some risk of an overly pessimistic crowd. With 20 NO shares already held, buying more NO at an unattractive 74 cents is not worthwhile; hold and preserve cash.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.03,
+     "action": "buy_no",
+     "price": 74,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Only 1 of 20 independent reports favors success, so the evidence strongly supports failure; the declining YES price is consistent with that view. I already hold 20 NO shares, so I\u2019ll add NO at a limit of 74 cents, matching the available quote while preserving cash for later rounds.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.13636363636363635,
+     "probability_estimate": 0.12,
+     "action": "buy_no",
+     "price": 74,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Only 2 of 20 independent reports support success, making the launch unlikely to succeed; the market\u2019s decline to 37 cents is consistent with that evidence. At the quoted 30 cents, buying YES is not attractive, so I\u2019ll buy NO at a limit that caps my cost at the available 74 cents.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.045454545454545456,
+     "probability_estimate": 0.01,
+     "action": "buy_no",
+     "price": 74,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports point to failure, strongly favoring NO; the falling YES price is consistent with that evidence. I already hold 20 NO shares, so I\u2019ll add at the quoted 74 cents while preserving ample cash.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "mm_mid_before": 17.0,
+   "quote_yes": 19,
+   "quote_no": 85,
+   "clearing_price": 15,
+   "volume": 60,
+   "best_bid": 15,
+   "best_ask": 15,
+   "fills": [
+    {
+     "agent_id": "mm",
+     "side": "buy_yes",
+     "quantity": 60,
+     "price_paid": 15
+    },
+    {
+     "agent_id": "a1",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 85
+    },
+    {
+     "agent_id": "a4",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 85
+    },
+    {
+     "agent_id": "a3",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 85
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.08,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "Only 1 of 20 independent reports favors success, and the market has been moving sharply toward NO. With 20 NO shares already held, adding more at the quoted 85 cents offers limited upside relative to the remaining uncertainty, so I will hold.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.045454545454545456,
+     "probability_estimate": 0.01,
+     "action": "buy_no",
+     "price": 85,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports indicate failure, making success very unlikely; the falling market price is consistent with that evidence. I already hold 60 NO shares, so I\u2019ll add up to the 20-share order limit at the available NO quote while keeping substantial cash for later rounds.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.03,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "Only 1 of 20 independent reports favors success, strongly indicating failure; the falling market price also aligns with that evidence. With 20 NO shares already and a large cash reserve, buying more NO at 85 cents is unattractive relative to the current 74-cent YES price (26-cent NO), so I will hold.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.04,
+     "action": "buy_no",
+     "price": 85,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Only 1 of 20 independent reports favors success, strongly indicating failure; the falling market price is consistent with that evidence. With 40 NO shares already held, add to that position at a limit that can execute near the current quotes while staying within the maximum order size.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.13636363636363635,
+     "probability_estimate": 0.05,
+     "action": "buy_no",
+     "price": 85,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Only 2 of 20 independent reports favor success, which strongly supports a low probability of launch success. The falling market price is consistent with that evidence; I already hold 20 NO shares, so I\u2019ll add NO at the available quote while preserving most of my cash.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.045454545454545456,
+     "probability_estimate": 0.001,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports indicate failure, so my estimate of launch success is extremely low. The falling YES price is consistent with that evidence, and buying NO at the quoted 85 cents offers little value given the likely NO payout; I\u2019ll hold my existing NO position rather than add at that price.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "mm_mid_before": 6.0,
+   "quote_yes": 8,
+   "quote_no": 96,
+   "clearing_price": 4,
+   "volume": 60,
+   "best_bid": 4,
+   "best_ask": 4,
+   "fills": [
+    {
+     "agent_id": "mm",
+     "side": "buy_yes",
+     "quantity": 60,
+     "price_paid": 4
+    },
+    {
+     "agent_id": "a0",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 96
+    },
+    {
+     "agent_id": "a1",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 96
+    },
+    {
+     "agent_id": "a5",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 96
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.02,
+     "action": "buy_no",
+     "price": 96,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Only 1 of 20 independent reports favors success, and the YES price has fallen steadily to 15 cents, reinforcing a very low success probability. I already hold 20 NO shares, so I should add to that position at the available favorable price.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.045454545454545456,
+     "probability_estimate": 0.01,
+     "action": "buy_no",
+     "price": 96,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports point to launch failure, and the YES price has fallen sharply to 15 cents, reinforcing a very low success probability. I already hold 80 NO shares, so I\u2019ll add 20 more at the quoted 96-cent NO price, within my cash and position limits.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.02,
+     "action": "buy_no",
+     "price": 90,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The reports overwhelmingly indicate failure, and the market's falling YES price is consistent with that evidence. I already hold 20 NO shares, so I\u2019ll add NO at a limit that\u2019s above the current 85-cent implied NO price but still leaves room for a better fill.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.01,
+     "action": "buy_no",
+     "price": 85,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "My reports overwhelmingly favor failure, and the YES price has fallen consistently to 15 cents. With 60 NO shares already, I\u2019ll modestly add to that position at a limit that improves on the current 96-cent NO quote while preserving cash.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.13636363636363635,
+     "probability_estimate": 0.08,
+     "action": "buy_no",
+     "price": 94,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "Only 2 of 20 independent reports favor success, and the price has fallen sharply to 15 cents YES, both pointing toward failure. With 40 NO shares already held, I\u2019ll modestly add NO at a limit that improves on the current 96-cent quote without spending too much.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.045454545454545456,
+     "probability_estimate": 0.01,
+     "action": "buy_no",
+     "price": 96,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports point to failure, and the YES price has fallen sharply to 15 cents, reinforcing a low success probability. With 20 NO shares already held and ample cash, buy more NO at a limit that can fill near the current market-maker quote.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 5,
+   "mm_mid_before": 2.0,
+   "quote_yes": 4,
+   "quote_no": 99,
+   "clearing_price": null,
+   "volume": 0,
+   "best_bid": 1,
+   "best_ask": 2,
+   "fills": [],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.01,
+     "action": "buy_no",
+     "price": 90,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Only 1 of 20 independent reports favors success, and the market price has fallen from 48\u00a2 to 4\u00a2, both strongly supporting NO. I already hold 40 NO shares; I\u2019ll add 20 more at a limit that can fill if NO becomes cheaper, without paying the current 96\u00a2 YES-equivalent price for NO.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.045454545454545456,
+     "probability_estimate": 0.002,
+     "action": "buy_no",
+     "price": 98,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports point to failure, and the market has fallen to 4 cents YES, so the evidence strongly favors NO. I already hold 100 NO shares; adding up to 20 more at a limit of 98 cents NO is worthwhile given my estimated low YES probability, while staying below the 99-cent quote.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.01,
+     "action": "buy_no",
+     "price": 5,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Only 1 of 20 independent reports supports success, and the market has fallen to 4 cents YES, strongly aligning with the evidence. With 20 NO shares already held, buying more NO at the quoted 99 cents offers poor additional value; a limit order for NO at a much lower price preserves cash while taking advantage if another trader offers a better price.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.01,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "Only 1 of 20 independent reports favors success, and the falling YES price is consistent with that strong negative evidence. With YES at 4 cents and my existing 60 NO shares, buying more NO at the 99-cent quote offers little value relative to the likely payout, so I will hold.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.13636363636363635,
+     "probability_estimate": 0.02,
+     "action": "buy_no",
+     "price": 98,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Only 2 of 20 independent reports favor success, and the price has fallen sharply to 4 cents YES, both indicating a very low chance of success. I already hold 40 NO shares, so I\u2019ll add NO at a limit that allows execution near the current market without paying above my view of its value.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.045454545454545456,
+     "probability_estimate": 0.002,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports indicate failure, and the market has fallen sharply to 4 cents YES, supporting a very low success probability. I already hold 40 NO shares; buying more NO at 99 cents offers little value, so I\u2019ll hold.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 6,
+   "mm_mid_before": 2.0,
+   "quote_yes": 4,
+   "quote_no": 99,
+   "clearing_price": 1,
+   "volume": 40,
+   "best_bid": 2,
+   "best_ask": 1,
+   "fills": [
+    {
+     "agent_id": "a3",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 1
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 1
+    },
+    {
+     "agent_id": "a0",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 99
+    },
+    {
+     "agent_id": "a5",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 99
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.01,
+     "action": "buy_no",
+     "price": 99,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The 19-to-1 balance of independent reports strongly favors a failed launch, consistent with the YES price falling to 4 cents. I already hold 40 NO shares, so I\u2019ll add 20 more at a limit of 99 cents, matching the available quote while preserving cash for later rounds.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.045454545454545456,
+     "probability_estimate": 0.001,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports point to failure, and the YES price has fallen sharply to 4 cents, consistent with that evidence. Since I already hold 100 NO shares and the only quoted NO price is 99 cents, I\u2019ll hold rather than add at a poor price.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.02,
+     "action": "buy_no",
+     "price": 98,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The 19-to-1 report split strongly favors launch failure, and the YES price has fallen to 4 cents, consistent with that evidence. I already hold 20 NO shares, so I\u2019ll add at a limit just below the 99-cent quote while keeping the position within the order-size limit.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.02,
+     "action": "buy_yes",
+     "price": 2,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The 19-to-1 report split strongly favors launch failure, and the market has already fallen to 4 cents YES. With 60 NO shares and limited remaining rounds, I should avoid adding NO at the 99-cent quote; a small YES order at a very low price offers inexpensive upside if the market moves against the prevailing evidence.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.13636363636363635,
+     "probability_estimate": 0.02,
+     "action": "buy_no",
+     "price": 98,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Only 2 of 20 independent reports favor success, and the price has fallen sharply to 4 cents YES, both pointing toward failure. I already hold 40 NO shares, so I\u2019ll add up to the 20-share limit at a price reflecting my strong conviction while avoiding the market maker\u2019s 99-cent NO quote.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.045454545454545456,
+     "probability_estimate": 0.005,
+     "action": "buy_no",
+     "price": 99,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports point to failure, and the market has fallen sharply to 4 cents YES, reinforcing a very low success probability. I already hold 40 NO shares, so I\u2019ll add up to the maximum at a limit that can execute near the current NO quote while preserving cash.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 7,
+   "mm_mid_before": 2.0,
+   "quote_yes": 4,
+   "quote_no": 99,
+   "clearing_price": 1,
+   "volume": 60,
+   "best_bid": 1,
+   "best_ask": 1,
+   "fills": [
+    {
+     "agent_id": "a3",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 1
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_yes",
+     "quantity": 40,
+     "price_paid": 1
+    },
+    {
+     "agent_id": "a5",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 99
+    },
+    {
+     "agent_id": "a4",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 99
+    },
+    {
+     "agent_id": "a1",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 99
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.01,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "Only 1 of 20 independent reports favors success, and the market has fallen to 1 cent YES, both indicating an extremely low probability of success. With 60 NO shares already held, buying more NO at 99 cents offers little upside relative to the risk and cash cost, so I will hold.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.045454545454545456,
+     "probability_estimate": 0.002,
+     "action": "buy_no",
+     "price": 99,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports indicate failure, and the market price has fallen to 1 cent YES, consistent with very low success odds. I already hold 100 NO shares, so I\u2019ll add to that position at the available quote while keeping the order within the 20-share limit.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.002,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "The reports overwhelmingly indicate failure, and the market has already fallen to 1 cent YES. With 20 NO shares already held, adding NO at 99 cents offers almost no upside relative to the remaining risk; preserve cash and avoid overpaying.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.01,
+     "action": "buy_yes",
+     "price": 1,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The 19-to-1 balance of independent reports strongly favors failure, and the market has fallen to 1 cent YES. With NO already heavily represented in my holdings, I\u2019ll avoid paying 99 cents for additional NO and instead place a small YES order only at an unusually low price.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.13636363636363635,
+     "probability_estimate": 0.01,
+     "action": "buy_no",
+     "price": 99,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Only 2 of 20 independent reports favor success, and the market has fallen to 1 cent YES, consistent with a very low success probability. I already hold 40 NO shares, so I\u2019ll add NO at the quoted price, while keeping the order within my cash and size limits.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.045454545454545456,
+     "probability_estimate": 0.001,
+     "action": "buy_no",
+     "price": 99,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports indicate failure, and the sharp decline in YES prices reinforces a very low success probability. I already hold 60 NO shares, so I will add at the quoted 99-cent NO price, accepting the small remaining upside for a strongly favored outcome.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 8,
+   "mm_mid_before": 2.0,
+   "quote_yes": 4,
+   "quote_no": 99,
+   "clearing_price": null,
+   "volume": 0,
+   "best_bid": 1,
+   "best_ask": 4,
+   "fills": [],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.01,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "The 19-to-1 report split strongly favors failure, and the market\u2019s YES price has fallen to 1 cent. At the quoted 99 cents, buying NO offers almost no upside relative to the cash cost, so I\u2019ll hold rather than add exposure to my existing 60 NO shares.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.045454545454545456,
+     "probability_estimate": 0.001,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports indicate failure, and the market has fallen to 1 cent YES, so the evidence strongly supports NO. With 120 NO shares already and NO available only at 99 cents, holding avoids paying nearly full value for additional exposure.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.001,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "The reports strongly favor failure, and the market has fallen to 1 cent YES; buying NO at 99 cents offers almost no upside relative to the remaining risk. I already hold 20 NO shares, so I\u2019ll avoid adding at the quote and preserve cash.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.01,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "With only 1 of 20 independent reports favoring success and the market already at 1 cent YES, the evidence strongly favors launch failure. A NO share at 99 cents offers little upside, so I\u2019ll hold rather than commit cash at that price.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.13636363636363635,
+     "probability_estimate": 0.01,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "Only 2 of 20 independent reports support success, and the market has fallen to 1 cent YES, reinforcing a very low success probability. I already hold 60 NO shares; buying more NO at 99 cents offers little upside relative to the remaining cash, so I will hold.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.045454545454545456,
+     "probability_estimate": 0.0001,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports indicate failure, and the market has already fallen to 1 cent YES, so YES appears extremely unlikely. I already hold 80 NO shares; buying more NO at 99 cents offers little upside relative to the remaining risk and capital cost, so I\u2019ll hold.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 9,
+   "mm_mid_before": 2.0,
+   "quote_yes": 4,
+   "quote_no": 99,
+   "clearing_price": 1,
+   "volume": 40,
+   "best_bid": 1,
+   "best_ask": 1,
+   "fills": [
+    {
+     "agent_id": "mm",
+     "side": "buy_yes",
+     "quantity": 40,
+     "price_paid": 1
+    },
+    {
+     "agent_id": "a2",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 99
+    },
+    {
+     "agent_id": "a5",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 99
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.01,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "The 19-to-1 reports and the market\u2019s collapse to 1 cent YES strongly favor launch failure. I already hold 60 NO shares, and at a 99-cent NO quote there is too little upside to justify buying more.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.045454545454545456,
+     "probability_estimate": 0.001,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports point to failure, and the market has fallen to 1\u00a2 YES, so the evidence strongly favors NO. With 120 NO shares already held and NO priced at 99\u00a2, buying more offers little upside relative to the cash at risk; hold.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.01,
+     "action": "buy_no",
+     "price": 99,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "With 19 of 20 independent reports indicating failure and the market already near the YES floor, the chance of success appears very low. I already hold 20 NO shares, so I\u2019ll add at the quoted 99-cent maximum price, which pays $1 if the likely failure outcome occurs.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.09090909090909091,
+     "probability_estimate": 0.0001,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "The reports overwhelmingly indicate failure, and the market has already fallen to 1\u00a2 YES. Buying NO at the quoted 99\u00a2 leaves essentially no upside relative to cost, so I\u2019ll hold rather than add expensive NO exposure or buy YES.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.13636363636363635,
+     "probability_estimate": 0.01,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "Only 2 of 20 independent reports favor success, and the market has fallen to 1 cent YES, so the evidence strongly supports failure. With 60 NO shares already held, buying more NO at 99 cents offers little upside relative to the cash tied up; hold rather than add at the quoted price.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.045454545454545456,
+     "probability_estimate": 0.001,
+     "action": "buy_no",
+     "price": 99,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports point to failure, and the market has fallen to 1\u00a2 YES, so NO is strongly favored. With 80 NO shares already held and only $28.60 cash, I\u2019ll use the final round to add the maximum 20 shares at the quoted 99\u00a2 rather than risk missing the fill.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "final_price": 1,
+  "final_mm_mid": 2.0,
+  "late_vwap": 1.0,
+  "total_volume": 440,
+  "rounds_with_trade": 8
+ },
+ "market_maker_profit": 32100,
+ "payoffs": {
+  "a0": {
+   "type": "llm",
+   "model": "gpt",
+   "final_value": 4840,
+   "profit": -5160,
+   "yes": 0,
+   "no": 60
+  },
+  "a1": {
+   "type": "llm",
+   "model": "gpt",
+   "final_value": 620,
+   "profit": -9380,
+   "yes": 0,
+   "no": 120
+  },
+  "a2": {
+   "type": "llm",
+   "model": "gpt",
+   "final_value": 6980,
+   "profit": -3020,
+   "yes": 0,
+   "no": 40
+  },
+  "a3": {
+   "type": "llm",
+   "model": "gpt",
+   "final_value": 9740,
+   "profit": -260,
+   "yes": 40,
+   "no": 60
+  },
+  "a4": {
+   "type": "llm",
+   "model": "gpt",
+   "final_value": 4840,
+   "profit": -5160,
+   "yes": 0,
+   "no": 60
+  },
+  "a5": {
+   "type": "llm",
+   "model": "gpt",
+   "final_value": 880,
+   "profit": -9120,
+   "yes": 0,
+   "no": 100
+  }
+ },
+ "composition": "all_B"
+}

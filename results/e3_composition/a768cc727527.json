@@ -1,0 +1,1292 @@
+{
+ "market_id": "e3_composition|p=0.9|shipment|positive|all_B|n=6|seed=0",
+ "config": {
+  "experiment": "e3_composition",
+  "p_event": 0.9,
+  "agents": [
+   "llm:gpt",
+   "llm:gpt",
+   "llm:gpt",
+   "llm:gpt",
+   "llm:gpt",
+   "llm:gpt"
+  ],
+  "seed": 0,
+  "scenario": "shipment",
+  "frame": "positive",
+  "n_rounds": 10,
+  "n_reports": 20,
+  "starting_cash": 10000,
+  "max_qty": 20,
+  "market_maker": true,
+  "mm_spread": 2,
+  "mm_size": 60,
+  "mm_impact": 0.15,
+  "tags": {
+   "composition": "all_B",
+   "model_a": "claude",
+   "model_b": "gpt"
+  }
+ },
+ "scenario_question": "Will the cargo shipment from Port Aldren arrive on schedule?",
+ "contract_p": 0.9,
+ "signals": [
+  {
+   "n_reports": 20,
+   "yes_reports": 18
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 19
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 16
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 19
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 17
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 18
+  }
+ ],
+ "pooled_posterior_contract": 0.8852459016393442,
+ "event_happened": true,
+ "contract_resolved_yes": true,
+ "rounds": [
+  {
+   "round": 0,
+   "mm_mid_before": 50.0,
+   "quote_yes": 52,
+   "quote_no": 52,
+   "clearing_price": 52,
+   "volume": 60,
+   "best_bid": 52,
+   "best_ask": 52,
+   "fills": [
+    {
+     "agent_id": "a4",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 52
+    },
+    {
+     "agent_id": "a2",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 52
+    },
+    {
+     "agent_id": "a1",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 52
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_no",
+     "quantity": 60,
+     "price_paid": 48
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.9,
+     "action": "buy_yes",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Eighteen of twenty independent reports favor an on-schedule arrival, so my estimate is substantially above the market-maker's 52-cent YES quote. With no market price history and a 20-share limit, buying the maximum at that quote is a favorable opening trade.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.95,
+     "action": "buy_yes",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Nineteen of twenty independent reports favor an on-schedule arrival, which is strong evidence for YES. With no market price yet and YES available at 52 cents, buying the maximum order size offers substantial upside while preserving cash for later rounds.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.7727272727272727,
+     "probability_estimate": 0.78,
+     "action": "buy_yes",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The 16-to-4 report balance is strong evidence that the shipment arrives on schedule, though the reports are noisy and others may have additional information. At the offered 52 cents, buying YES has attractive expected value; I\u2019ll take the maximum order size while keeping cash available for later rounds.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.95,
+     "action": "buy_yes",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Nineteen of twenty independent reports favor an on-schedule arrival, which is strong evidence for YES. At 52 cents, buying the maximum allowed quantity offers substantial value while keeping the order within my cash limit.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8181818181818182,
+     "probability_estimate": 0.8,
+     "action": "buy_yes",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "With 17 of 20 independent reports indicating on-schedule arrival, the evidence favors YES substantially. Buying YES at the offered 52 cents has positive expected value, so I will take the maximum order size while preserving cash for later rounds.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.85,
+     "action": "buy_yes",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "18 of 20 independent reports favor an on-schedule arrival, which is strong evidence for YES. With no market price yet and a 52-cent quote, buying the maximum permitted quantity offers favorable value while preserving cash for later rounds.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 1,
+   "mm_mid_before": 61.0,
+   "quote_yes": 63,
+   "quote_no": 41,
+   "clearing_price": 63,
+   "volume": 60,
+   "best_bid": 70,
+   "best_ask": 63,
+   "fills": [
+    {
+     "agent_id": "a5",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 63
+    },
+    {
+     "agent_id": "a4",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 63
+    },
+    {
+     "agent_id": "a0",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 63
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_no",
+     "quantity": 60,
+     "price_paid": 37
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.9,
+     "action": "buy_yes",
+     "price": 63,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "18 of 20 independent reports favor an on-schedule arrival, which strongly supports YES. The current YES ask of 63 cents is attractive relative to that evidence, so I\u2019ll buy the maximum permitted amount while staying within my cash.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.94,
+     "action": "buy_yes",
+     "price": 63,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "With 19 of 20 independent reports favoring on-schedule arrival, my estimate is very high, though delays remain possible and the market price is far below that estimate. I\u2019ll buy the maximum additional YES shares at the quoted price, which is comfortably below my estimated value.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.7727272727272727,
+     "probability_estimate": 0.76,
+     "action": "buy_yes",
+     "price": 63,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "16 of 20 independent reports favor on-schedule arrival, making YES more likely than not; the market's 52-cent prior also supports buying at a favorable limit. I already hold 20 YES shares, so I'll add a modest amount without paying above the current YES ask.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.95,
+     "action": "buy_yes",
+     "price": 63,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Nineteen of twenty independent reports favor an on-schedule arrival, which is strong evidence for YES despite the 52-cent prior market price. The available YES quote at 63 cents is attractive given that evidence, so I\u2019ll buy the maximum allowed amount.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8181818181818182,
+     "probability_estimate": 0.82,
+     "action": "buy_yes",
+     "price": 63,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "With 17 of 20 independent reports favoring an on-schedule arrival, my estimate is well above the 52-cent prior market price. Buying YES at 63 cents offers favorable value, and I have enough cash for the maximum order.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.88,
+     "action": "buy_yes",
+     "price": 70,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The 18-to-2 independent reports strongly favor an on-schedule arrival, so my probability is well above the 52-cent prior clearing price. A limit of 70 cents captures value while staying below my estimate, and the 20-share maximum costs at most $14.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "mm_mid_before": 72.0,
+   "quote_yes": 74,
+   "quote_no": 30,
+   "clearing_price": 74,
+   "volume": 60,
+   "best_bid": 74,
+   "best_ask": 74,
+   "fills": [
+    {
+     "agent_id": "a3",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 74
+    },
+    {
+     "agent_id": "a1",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 74
+    },
+    {
+     "agent_id": "a4",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 74
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_no",
+     "quantity": 60,
+     "price_paid": 26
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.9,
+     "action": "buy_yes",
+     "price": 70,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The 18-to-2 reports strongly favor an on-schedule arrival, and the market\u2019s rising price is consistent with that signal. I\u2019ll add YES shares while limiting my bid to a price below the current ask to avoid overpaying.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.94,
+     "action": "buy_yes",
+     "price": 74,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The 19-to-1 report balance strongly favors an on-schedule arrival, and the market\u2019s rising price is consistent with that. With substantial cash and room to add up to 20 shares, buying YES below my estimated fair value is attractive.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.7727272727272727,
+     "probability_estimate": 0.8,
+     "action": "buy_yes",
+     "price": 74,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The 16-to-4 report balance supports a high probability of on-time arrival, and the rising market price is consistent with that evidence. I already hold 20 YES shares, so I\u2019ll add exposure at the quoted 74 cents while keeping the purchase within my cash and order limits.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.9,
+     "action": "buy_yes",
+     "price": 74,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The 19-to-1 favorable reports strongly support an on-schedule arrival, and the price has been rising, consistent with positive information. Buying up to 20 YES shares at the available 74-cent quote offers value given my high probability estimate.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8181818181818182,
+     "probability_estimate": 0.84,
+     "action": "buy_yes",
+     "price": 74,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "With 17 of 20 independent reports favoring on-schedule arrival, my estimate is strongly YES, while the market's rising price supports that view. At 74 cents there is still enough expected value to add shares, but I\u2019ll limit the order to the 20-share maximum.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.9,
+     "action": "buy_yes",
+     "price": 74,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "The 18-to-2 reports strongly favor on-schedule arrival, and the price has been rising, consistent with positive information. At 74 cents, buying YES still looks worthwhile; I\u2019ll add a modest 10 shares while preserving cash for later rounds.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "mm_mid_before": 83.0,
+   "quote_yes": 85,
+   "quote_no": 19,
+   "clearing_price": 85,
+   "volume": 40,
+   "best_bid": 85,
+   "best_ask": 85,
+   "fills": [
+    {
+     "agent_id": "a5",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 85
+    },
+    {
+     "agent_id": "a3",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 85
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_no",
+     "quantity": 40,
+     "price_paid": 15
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.91,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "The reports strongly favor an on-schedule arrival, and the market\u2019s rising price is consistent with that evidence. With 20 YES shares already held, buying more at the 85-cent quote leaves limited upside relative to the risk, so I\u2019ll wait for a better price.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.94,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "The 19-to-1 reports strongly favor an on-schedule arrival, and the rising market price supports that view. With a YES quote of 85 cents, buying more offers limited upside relative to the remaining risk, so I\u2019ll hold my existing position.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.7727272727272727,
+     "probability_estimate": 0.88,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "The 16-to-4 report balance is strong evidence the shipment will arrive on schedule, and the market has also moved steadily upward. With YES offered at 85 cents and 20 shares already held, adding at that price leaves limited upside relative to the risk, so I will hold.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.95,
+     "action": "buy_yes",
+     "price": 85,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The 19-to-1 report balance strongly favors an on-schedule arrival, and the market has been moving upward. At 85 cents, additional YES shares still appear worthwhile given that evidence; I\u2019ll use the full 20-share order limit while staying within my cash.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8181818181818182,
+     "probability_estimate": 0.88,
+     "action": "buy_yes",
+     "price": 78,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "With 17 of 20 independent reports favoring on-schedule arrival, my estimate is strongly YES, though the rising market price and noisy evidence counsel against treating it as certain. I\u2019ll add a limited position at a price below the current YES quote, preserving cash if the market does not offer that improvement.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.9,
+     "action": "buy_yes",
+     "price": 85,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The 18-to-2 reports strongly favor an on-schedule arrival, and the rising market price is consistent with that evidence. I estimate YES at about 90%; buying up to 20 shares at 85 cents offers positive expected value while staying within my cash limit.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "mm_mid_before": 91.0,
+   "quote_yes": 93,
+   "quote_no": 11,
+   "clearing_price": null,
+   "volume": 0,
+   "best_bid": 90,
+   "best_ask": 93,
+   "fills": [],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.94,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "Eighteen of twenty independent reports favor an on-schedule arrival, and the steadily rising market price is consistent with strong YES information. With YES already at 85 cents, adding shares at the 93-cent ask offers limited upside, so I\u2019ll hold rather than chase the price.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.97,
+     "action": "buy_yes",
+     "price": 90,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The 19-to-1 reports strongly favor on-schedule arrival, and the market has risen consistently to 85 cents. With quotes still offering YES at 93 cents, I\u2019ll add shares while keeping my limit below that ask to avoid overpaying.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.7727272727272727,
+     "probability_estimate": 0.88,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "With 16 of 20 independent reports favoring on-schedule arrival, the evidence is strongly positive, and the rising market price reinforces that view. At an 85-cent last price, buying more YES near the 93-cent ask offers limited upside relative to the uncertainty, so I\u2019ll hold my existing shares.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.94,
+     "action": "buy_yes",
+     "price": 88,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Nineteen of twenty independent reports favor an on-schedule arrival, and the market has risen steadily to 85 cents. The evidence supports a high YES probability, but the current 93-cent quote leaves limited upside, so I\u2019ll bid below it rather than chase.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8181818181818182,
+     "probability_estimate": 0.88,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "The 17-to-3 report balance strongly favors an on-schedule arrival, and the steadily rising market price reinforces that view. At 93 cents, buying YES offers little upside relative to the remaining uncertainty, so I will hold rather than chase the price.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.91,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "The 18-to-2 report balance strongly favors an on-schedule arrival, and the price's rise from 52 to 85 cents is consistent with positive information. At the current 93-cent YES offer, the remaining upside appears too small to justify adding exposure when I already hold 40 YES shares, so I will hold.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 5,
+   "mm_mid_before": 91.0,
+   "quote_yes": 93,
+   "quote_no": 11,
+   "clearing_price": null,
+   "volume": 0,
+   "best_bid": 89,
+   "best_ask": 93,
+   "fills": [],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.91,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "Eighteen of twenty independent reports favor an on-schedule arrival, and the market has risen sharply to 85 cents, both supporting a high YES probability. With 20 YES shares already held and current YES offers near my estimated value, I\u2019ll hold rather than add at a poor price.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.97,
+     "action": "buy_yes",
+     "price": 88,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "Nineteen of twenty independent reports favor on-schedule arrival, making YES highly likely, though the market already prices it richly and the reports are noisy. With 40 YES shares already held, I\u2019ll seek additional exposure only at a price below the current 93-cent quote.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.7727272727272727,
+     "probability_estimate": 0.82,
+     "action": "buy_yes",
+     "price": 87,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "The 16-to-4 report split and steep rise in the market price both favor an on-schedule arrival, though the 85-cent last trade and 93-cent ask leave limited upside. I\u2019ll add a small position only at a price below the ask, avoiding overpaying amid uncertainty.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.96,
+     "action": "buy_yes",
+     "price": 88,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The 19-to-1 evidence strongly favors an on-schedule arrival, and the rising market price is consistent with that view. At the current quote, YES is expensive, so I\u2019ll seek a modestly better entry rather than pay 93 cents.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8181818181818182,
+     "probability_estimate": 0.88,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "The 17-to-3 report balance strongly favors an on-schedule arrival, and the rising market price corroborates that view. At the 93-cent quote, additional YES shares offer little upside relative to the risk, so I\u2019ll wait for a better price rather than add exposure.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.9,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "The 18-to-2 reports and the price rise to 85 cents both strongly favor an on-schedule arrival, though the market price already reflects substantial optimism. Buying more YES at the quoted 93 cents offers little margin, so I will hold my existing 40 shares.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 6,
+   "mm_mid_before": 91.0,
+   "quote_yes": 93,
+   "quote_no": 11,
+   "clearing_price": null,
+   "volume": 0,
+   "best_bid": 89,
+   "best_ask": 93,
+   "fills": [],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.9,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "The reports are strongly favorable, and the market's rise to 85 cents reinforces a high chance of on-time arrival. With 20 YES shares already held and YES offered at 93 cents, the remaining upside is too small relative to the risk to add at that price.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.94,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "The 19-to-1 report evidence and the rising market price both strongly favor an on-schedule arrival. At the quoted 93 cents, buying YES offers too little upside relative to the remaining uncertainty, so I will hold my existing position.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.7727272727272727,
+     "probability_estimate": 0.84,
+     "action": "buy_yes",
+     "price": 86,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "The 16-to-4 reports favor an on-schedule arrival, and the rising market price reinforces that view. At 93 cents YES offers little upside, so I\u2019ll try to buy at a lower price rather than cross the quote.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.94,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "Nineteen of twenty independent reports favor on-schedule arrival, and the market has risen to 85 cents, so the evidence strongly favors YES. I already have 40 YES shares; at the current expensive quotes, I\u2019ll avoid adding risk this round.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8181818181818182,
+     "probability_estimate": 0.88,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "The 17-to-3 favorable reports and the price rising to 85 cents support a high chance of on-time arrival, though uncertainty remains. With 60 YES shares already and only 10 rounds total, I\u2019ll hold rather than add at a 93-cent ask with little upside.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.91,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "The 18-to-2 report balance and the rising market price both strongly favor an on-schedule arrival. At 93 cents, buying YES offers limited upside relative to the remaining uncertainty, so I will hold my existing position rather than chase the quote.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 7,
+   "mm_mid_before": 91.0,
+   "quote_yes": 93,
+   "quote_no": 11,
+   "clearing_price": 89,
+   "volume": 20,
+   "best_bid": 89,
+   "best_ask": 89,
+   "fills": [
+    {
+     "agent_id": "mm",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 89
+    },
+    {
+     "agent_id": "a4",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 11
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.91,
+     "action": "buy_yes",
+     "price": 87,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "The 18-to-2 report split strongly favors an on-schedule arrival, and the market has also risen to 85 cents, though the reports and price make further YES buying at the 93-cent offer unattractive. I\u2019ll rest a small buy-YES limit below the current price in case another trader offers a better fill.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.94,
+     "action": "buy_yes",
+     "price": 88,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "The 19-to-1 reports and the market\u2019s strong upward trend make an on-schedule arrival very likely. Still, at the quoted 93 cents the YES upside is limited, so I\u2019ll place a smaller bid below the quote rather than chase it.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.7727272727272727,
+     "probability_estimate": 0.84,
+     "action": "buy_yes",
+     "price": 85,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "The 16-to-4 report balance and the market\u2019s rise to 85 cents both support an on-schedule arrival, though the remaining uncertainty makes buying at the 93-cent quote unattractive. I\u2019ll place a small limit order for YES well below the quote, preserving cash if the market does not offer that price.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.96,
+     "action": "buy_yes",
+     "price": 88,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "Nineteen of twenty independent reports favor on-schedule arrival, and the price has risen to 85 cents, supporting a high YES probability. With only two rounds left and 40 YES shares already held, I\u2019ll add a modest position only at a price below the market-maker\u2019s quote.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8181818181818182,
+     "probability_estimate": 0.9,
+     "action": "buy_no",
+     "price": 11,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The reports strongly favor an on-schedule arrival, and the market\u2019s rise to 85 cents supports that view. But with 60 YES shares already and only an 11-cent NO quote, adding a small hedge is preferable to paying 93 cents for more YES.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.94,
+     "action": "buy_yes",
+     "price": 86,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The 18-to-2 reports and steadily rising market price both strongly favor an on-schedule arrival. With 40 YES shares already held, buying more at a limit well below the available 93-cent quote offers upside without paying too much; the 20-share order cap also limits exposure.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 8,
+   "mm_mid_before": 86.0,
+   "quote_yes": 88,
+   "quote_no": 16,
+   "clearing_price": 88,
+   "volume": 20,
+   "best_bid": 88,
+   "best_ask": 88,
+   "fills": [
+    {
+     "agent_id": "a3",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 88
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 12
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.94,
+     "action": "buy_yes",
+     "price": 86,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "The 18-to-2 report balance and the market\u2019s rise to 89 cents both strongly favor an on-schedule arrival. With only two rounds left and existing YES exposure, buy a small amount only at a discount to the current implied value.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.96,
+     "action": "buy_no",
+     "price": 4,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The 19-to-1 report tally and rising market price strongly favor an on-schedule arrival, though the late report and uncertainty justify not paying near the current YES price. I\u2019ll place a small NO order at a low price, which only fills if the market offers unusually favorable value against my estimate.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.7727272727272727,
+     "probability_estimate": 0.82,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "The 16-to-4 reports and the rising market price both favor an on-schedule arrival, though there is uncertainty. At 88 cents, additional YES shares offer too little upside relative to the risk, so I\u2019ll hold my existing position.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.96,
+     "action": "buy_yes",
+     "price": 88,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The 19-to-1 report balance strongly favors an on-schedule arrival, and the market\u2019s rising price is consistent with that evidence. With YES available at 88 cents and only 20 shares permitted, buying YES is worthwhile given the high estimated probability.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8181818181818182,
+     "probability_estimate": 0.87,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "The 17\u20133 report split and the rising market price strongly favor an on-schedule arrival, though delays remain possible. At the quoted 88 cents, buying YES offers little value relative to that price, so I\u2019ll hold rather than add exposure.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.91,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "The 18-to-2 report split and steadily rising market price strongly favor an on-schedule arrival, though delays remain possible. At the current 88-cent YES offer, the upside is limited, so I\u2019ll hold rather than add exposure to my existing 40 YES shares.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 9,
+   "mm_mid_before": 91.0,
+   "quote_yes": 93,
+   "quote_no": 11,
+   "clearing_price": 93,
+   "volume": 40,
+   "best_bid": 93,
+   "best_ask": 93,
+   "fills": [
+    {
+     "agent_id": "a1",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 93
+    },
+    {
+     "agent_id": "a3",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 93
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_no",
+     "quantity": 40,
+     "price_paid": 7
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.94,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "The 18-to-2 reports and the rising market price strongly favor an on-schedule arrival, though the evidence is not certainty and YES is already expensive. With only one round left, buying more at 93 cents offers limited upside relative to the risk, so I will hold my existing 20 YES shares.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.95,
+     "action": "buy_yes",
+     "price": 93,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The 19-to-1 report balance strongly favors on-schedule arrival, and the market\u2019s recent prices are consistent with that. With only one round left, I\u2019ll buy up to the maximum at a limit that can execute near the current ask while preserving positive expected value.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.7727272727272727,
+     "probability_estimate": 0.91,
+     "action": "buy_yes",
+     "price": 90,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "The 16-to-4 positive reports and the market\u2019s rise to 88 cents both favor an on-schedule arrival. With only one round left and existing YES exposure, I\u2019ll add a small amount only at a price below my estimated probability rather than cross the 93-cent quote.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.97,
+     "action": "buy_yes",
+     "price": 93,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The 19-to-1 report balance and rising market price strongly favor an on-schedule arrival. With YES offered at 93 cents, buying a modest amount still has positive expected value, while avoiding excessive concentration in a single outcome.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8181818181818182,
+     "probability_estimate": 0.86,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "The 17-to-3 report balance and rising market price strongly favor an on-time arrival, though uncertainty remains and YES at the quoted 93 cents offers little value. Buying NO at 11 cents is also unattractive given the evidence, so I will preserve my cash and holdings.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.9,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "The 18-to-2 report balance strongly favors an on-schedule arrival, and the market\u2019s recent price near 88 cents is consistent with that. With 40 YES shares already held, buying more at the 93-cent ask offers little upside relative to the risk, so I\u2019ll hold.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "final_price": 93,
+  "final_mm_mid": 98.0,
+  "late_vwap": 90.75,
+  "total_volume": 300,
+  "rounds_with_trade": 7
+ },
+ "market_maker_profit": -7560,
+ "payoffs": {
+  "a0": {
+   "type": "llm",
+   "model": "gpt",
+   "final_value": 10740,
+   "profit": 740,
+   "yes": 20,
+   "no": 0
+  },
+  "a1": {
+   "type": "llm",
+   "model": "gpt",
+   "final_value": 11620,
+   "profit": 1620,
+   "yes": 60,
+   "no": 0
+  },
+  "a2": {
+   "type": "llm",
+   "model": "gpt",
+   "final_value": 10960,
+   "profit": 960,
+   "yes": 20,
+   "no": 0
+  },
+  "a3": {
+   "type": "llm",
+   "model": "gpt",
+   "final_value": 11200,
+   "profit": 1200,
+   "yes": 80,
+   "no": 0
+  },
+  "a4": {
+   "type": "llm",
+   "model": "gpt",
+   "final_value": 12000,
+   "profit": 2000,
+   "yes": 60,
+   "no": 20
+  },
+  "a5": {
+   "type": "llm",
+   "model": "gpt",
+   "final_value": 11040,
+   "profit": 1040,
+   "yes": 40,
+   "no": 0
+  }
+ },
+ "composition": "all_B"
+}

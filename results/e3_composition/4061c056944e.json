@@ -1,0 +1,1299 @@
+{
+ "market_id": "e3_composition|p=0.9|launch|positive|all_B|n=6|seed=2",
+ "config": {
+  "experiment": "e3_composition",
+  "p_event": 0.9,
+  "agents": [
+   "llm:gpt",
+   "llm:gpt",
+   "llm:gpt",
+   "llm:gpt",
+   "llm:gpt",
+   "llm:gpt"
+  ],
+  "seed": 2,
+  "scenario": "launch",
+  "frame": "positive",
+  "n_rounds": 10,
+  "n_reports": 20,
+  "starting_cash": 10000,
+  "max_qty": 20,
+  "market_maker": true,
+  "mm_spread": 2,
+  "mm_size": 60,
+  "mm_impact": 0.15,
+  "tags": {
+   "composition": "all_B",
+   "model_a": "claude",
+   "model_b": "gpt"
+  }
+ },
+ "scenario_question": "Will the Kestrel-4 research satellite launch succeed?",
+ "contract_p": 0.9,
+ "signals": [
+  {
+   "n_reports": 20,
+   "yes_reports": 18
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 18
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 19
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 18
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 20
+  },
+  {
+   "n_reports": 20,
+   "yes_reports": 18
+  }
+ ],
+ "pooled_posterior_contract": 0.9180327868852459,
+ "event_happened": true,
+ "contract_resolved_yes": true,
+ "rounds": [
+  {
+   "round": 0,
+   "mm_mid_before": 50.0,
+   "quote_yes": 52,
+   "quote_no": 52,
+   "clearing_price": 52,
+   "volume": 60,
+   "best_bid": 52,
+   "best_ask": 52,
+   "fills": [
+    {
+     "agent_id": "a2",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 52
+    },
+    {
+     "agent_id": "a3",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 52
+    },
+    {
+     "agent_id": "a1",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 52
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_no",
+     "quantity": 60,
+     "price_paid": 48
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.86,
+     "action": "buy_yes",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Eighteen positive reports out of twenty strongly favor a successful launch, though the reports are noisy and launch risk remains. With no market history, buying YES at the available 52-cent quote offers substantial expected value; I\u2019ll take the maximum order size while preserving cash.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.88,
+     "action": "buy_yes",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "An 18\u20132 split among independent reports is strong evidence that the launch will succeed, though the reports are noisy and other traders may have different information. Buying the maximum at the available 52-cent quote offers substantial value relative to my estimate.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.88,
+     "action": "buy_yes",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The reports strongly favor a successful launch, though their signal strength is unknown and launch failures remain possible. With no market price history and YES available at 52 cents, buying the maximum order size offers favorable value based on the evidence.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.9,
+     "action": "buy_yes",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Eighteen positive reports out of twenty provide strong evidence that the launch will succeed, though the reports are noisy and independent. At 52 cents, YES looks substantially underpriced relative to my estimate, so I\u2019ll buy the maximum allowed amount.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.99,
+     "action": "buy_yes",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports indicate success, which is exceptionally strong evidence in favor of YES. With no market price yet and YES available at 52 cents, I should buy the maximum allowed amount at the quoted price.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.9,
+     "action": "buy_yes",
+     "price": 52,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Eighteen of twenty independent reports favor success, which strongly raises my probability above the market-maker\u2019s 52-cent YES offer. With ten rounds remaining and a 20-share order cap, I\u2019ll take the favorable price without committing all my cash immediately.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 1,
+   "mm_mid_before": 61.0,
+   "quote_yes": 63,
+   "quote_no": 41,
+   "clearing_price": 63,
+   "volume": 60,
+   "best_bid": 68,
+   "best_ask": 63,
+   "fills": [
+    {
+     "agent_id": "a3",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 63
+    },
+    {
+     "agent_id": "a1",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 63
+    },
+    {
+     "agent_id": "a0",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 63
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_no",
+     "quantity": 60,
+     "price_paid": 37
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.9,
+     "action": "buy_yes",
+     "price": 63,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "18 of 20 independent reports favor success, which is strong evidence for YES. At 63 cents the offered YES price is attractive relative to that evidence, so I\u2019ll buy the maximum permitted amount while staying within my cash.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.9,
+     "action": "buy_yes",
+     "price": 63,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "With 18 of 20 independent reports favoring success, my estimate is strongly above the 52-cent market price, though launch risk remains. I\u2019ll add 20 YES shares at a limit of 63 cents, the current available quote.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.9,
+     "action": "buy_yes",
+     "price": 63,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The 19-to-1 reports strongly favor a successful launch, though the market\u2019s 52-cent prior and remaining uncertainty argue against treating success as certain. At a 63-cent ask, buying more YES offers substantial value; I\u2019ll use the full 20-share order limit while preserving cash.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.91,
+     "action": "buy_yes",
+     "price": 68,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "With 18 of 20 independent reports indicating success, my estimate is strongly favorable to YES, though launch failure risk remains. The market's 52-cent prior is below my estimate, so I will buy the maximum size at a limit above the current 63-cent quote.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.97,
+     "action": "buy_yes",
+     "price": 63,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports favor success, so my estimate is high, though not certain and the market price may incorporate others\u2019 information. At 63 cents, buying YES offers substantial value; I\u2019ll use the maximum order size while staying within my cash.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.9,
+     "action": "buy_yes",
+     "price": 63,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "18 of 20 independent reports favor success, which strongly supports YES, though launch failures remain possible. The 52-cent clearing price is well below my estimate, so I\u2019ll buy the maximum size at a limit that can execute near the quoted offer.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "mm_mid_before": 72.0,
+   "quote_yes": 74,
+   "quote_no": 30,
+   "clearing_price": 74,
+   "volume": 60,
+   "best_bid": 74,
+   "best_ask": 74,
+   "fills": [
+    {
+     "agent_id": "a2",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 74
+    },
+    {
+     "agent_id": "a5",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 74
+    },
+    {
+     "agent_id": "a4",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 74
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_no",
+     "quantity": 60,
+     "price_paid": 26
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.87,
+     "action": "buy_yes",
+     "price": 74,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Eighteen of twenty independent reports favor success, which is strong evidence for YES, and the price has been trending upward. Buying more YES at my 74-cent limit is worthwhile given that assessment, while keeping the order within my available cash.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.9,
+     "action": "buy_yes",
+     "price": 68,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The 18\u20132 favorable reports strongly support success, and the market has also moved upward to 63 cents. I\u2019ll add 20 YES shares with a limit below the current 74-cent offer, preserving cash while seeking a better fill.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.9,
+     "action": "buy_yes",
+     "price": 74,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "My 19-to-1 reports strongly favor a successful launch, and the market\u2019s rise from 52 to 63 cents is consistent with favorable information. At a 74-cent offer, buying more YES still appears worthwhile given that evidence, while limiting exposure to the 20-share maximum order.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.88,
+     "action": "buy_yes",
+     "price": 70,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "18 of 20 independent reports favor success, giving strong evidence for YES; the market\u2019s rise to 63 cents is also directionally consistent. I\u2019ll buy the maximum 20 shares with a limit below my estimated value, while preserving cash for later rounds.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.98,
+     "action": "buy_yes",
+     "price": 74,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports favor success, which is very strong evidence for YES, and the market has also moved upward. At a 74-cent quote, buying the maximum size offers favorable expected value while staying within the cash limit.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.9,
+     "action": "buy_yes",
+     "price": 74,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Eighteen of twenty independent reports favor success, which makes YES substantially more likely than the current 63-cent price suggests. I\u2019ll buy the maximum 20 shares at the available 74-cent quote, while keeping within my cash limit.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "mm_mid_before": 83.0,
+   "quote_yes": 85,
+   "quote_no": 19,
+   "clearing_price": null,
+   "volume": 0,
+   "best_bid": 84,
+   "best_ask": 85,
+   "fills": [],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.91,
+     "action": "buy_yes",
+     "price": 80,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "The reports strongly favor success, and the market\u2019s rising price is consistent with that evidence. With 20 YES shares already and cash available, I\u2019ll add a modest position while limiting my price below the current ask.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.88,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "The 18-to-2 reports favor success strongly, and the rising market price supports that view, though launch risk remains. With 40 YES shares already and a costly 85-cent ask, I\u2019ll avoid adding at a price that leaves limited upside.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.94,
+     "action": "buy_yes",
+     "price": 78,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The reports are strongly favorable, and the rising market price is consistent with a high chance of success. With 40 YES shares already and only 74.80 cash, I\u2019ll add a modest position while avoiding the market maker\u2019s 85-cent ask by bidding below it.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.9,
+     "action": "buy_yes",
+     "price": 78,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "18 of 20 independent reports favor success, and the price has risen steadily to 74 cents, so the evidence supports a high probability of success. Buying up to 20 YES shares at a limit below the 85-cent quote preserves some margin while adding to the existing position.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.99,
+     "action": "buy_yes",
+     "price": 84,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports favor success, making the outcome highly likely, and the market\u2019s rising price is consistent with that signal. Buying more YES at a limit below the current 85-cent ask offers worthwhile upside while preserving cash for later rounds.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.88,
+     "action": "buy_yes",
+     "price": 80,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "My 18-to-2 reports strongly favor a successful launch, and the price\u2019s upward trend is consistent with that evidence. I already hold 20 YES shares, so I\u2019ll add at a limit of 80 cents rather than pay the market-maker\u2019s 85-cent quote.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "mm_mid_before": 83.0,
+   "quote_yes": 85,
+   "quote_no": 19,
+   "clearing_price": 85,
+   "volume": 20,
+   "best_bid": 85,
+   "best_ask": 85,
+   "fills": [
+    {
+     "agent_id": "a2",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 85
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 15
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.9,
+     "action": "buy_yes",
+     "price": 78,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "Eighteen of twenty independent reports favor success, and the rising market price is consistent with a high probability. With 20 YES shares already, I\u2019ll add modestly at a limit below the current buy quote to avoid overpaying.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.91,
+     "action": "buy_yes",
+     "price": 78,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Eighteen of twenty independent reports favor success, and the market has risen to 74 cents, so my estimated probability remains high. I already hold 40 YES shares; buying up to 20 more at a limit below the 85-cent quote offers upside without chasing the current ask.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.92,
+     "action": "buy_yes",
+     "price": 85,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The 19-to-1 independent reports strongly favor a successful launch, and the price trend is consistent with that signal. At 85 cents, buying more YES has positive expected value under a sufficiently reliable report model, though launch risk remains meaningful.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.9,
+     "action": "buy_yes",
+     "price": 84,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The 18-to-2 reports strongly favor success, and the market has been trending upward, so YES remains attractive despite the 85-cent quote. I\u2019ll add the maximum 20 shares at a limit just below the quote, preserving cash and avoiding an expensive fill.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.94,
+     "action": "buy_yes",
+     "price": 84,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports favor success, which strongly raises my estimate, though launch outcomes retain some irreducible uncertainty. With YES already at 74 cents and quoted at 85, I\u2019m willing to add a modest amount at a limit that remains below my estimate.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.88,
+     "action": "buy_yes",
+     "price": 78,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "With 18 of 20 independent reports favoring success and the market rising to 74 cents, the evidence strongly favors YES. I already hold 20 YES shares, so I\u2019ll add a modest amount at a limit below the current ask to seek value without overcommitting.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 5,
+   "mm_mid_before": 88.0,
+   "quote_yes": 90,
+   "quote_no": 14,
+   "clearing_price": 90,
+   "volume": 20,
+   "best_bid": 90,
+   "best_ask": 90,
+   "fills": [
+    {
+     "agent_id": "a2",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 90
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 10
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.92,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "The 18-to-2 reports strongly favor success, and the rising market price is consistent with that evidence. At 90 cents, another YES share purchase offers limited upside relative to the already high price, so I\u2019ll hold my existing position this round.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.92,
+     "action": "buy_yes",
+     "price": 86,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "Eighteen favorable reports out of twenty and a rising market price make success likely, though the evidence does not justify paying nearly the full payout. With existing YES exposure, I\u2019ll seek a modest additional position only at a discount to the 90-cent ask.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.97,
+     "action": "buy_yes",
+     "price": 90,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "With 19 of 20 independent reports pointing to success and a market already at 85 cents, my estimate remains very high, though launch failures are still possible. Buying up to 20 YES shares at a limit near the current offer adds exposure without exceeding available cash.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.88,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "The reports strongly favor a successful launch, and the market\u2019s rising price is consistent with that evidence. At 90 cents, buying YES offers limited upside relative to the remaining launch risk, so I\u2019ll wait for a better price rather than add to my existing position.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.98,
+     "action": "buy_yes",
+     "price": 86,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports favor success, and the market has risen to 85 cents, so success appears very likely. With 20 YES shares already held and only $85.20 cash, I\u2019ll add a modest amount at a price below the current buy quote to avoid overpaying.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.9,
+     "action": "buy_yes",
+     "price": 82,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "The 18-to-2 reports strongly favor success, and the price has risen consistently, though a 90-cent YES entry offers limited upside. With $85.20 cash and only 20 YES shares held, I\u2019ll add a small position at a lower limit rather than pay the current quote.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 6,
+   "mm_mid_before": 93.0,
+   "quote_yes": 95,
+   "quote_no": 9,
+   "clearing_price": null,
+   "volume": 0,
+   "best_bid": 92,
+   "best_ask": 95,
+   "fills": [],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.94,
+     "action": "buy_yes",
+     "price": 92,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "The reports strongly favor success, and the market has risen to 90 cents, consistent with high confidence. With 20 YES shares already held, I\u2019ll add a modest position only if I can buy below the current 95-cent quote.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.91,
+     "action": "buy_yes",
+     "price": 91,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "The 18\u20132 report balance and steadily rising market price strongly favor a successful launch, though the 90-cent price leaves limited upside and launch failure remains possible. I\u2019ll add a modest YES position only at a price below the current 95-cent ask.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.96,
+     "action": "buy_yes",
+     "price": 92,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "With 19 of 20 independent reports favoring success and the YES price climbing to 90 cents, success appears very likely, though launch risk remains. I already have substantial YES exposure, so I\u2019ll add only the maximum order at a limit below the current ask to avoid overpaying.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.92,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "The 18\u20132 reports and the steadily rising market price strongly favor success, though the launch is not certain. With YES already at 90 cents and a 95-cent ask, buying more offers little value; I\u2019ll hold my existing position.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.97,
+     "action": "buy_yes",
+     "price": 92,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports favor success, and the price has risen steadily to 90 cents, supporting a high probability of YES. With only four rounds remaining, I\u2019ll add a modest position at a limit below the current ask rather than pay 95 cents.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.93,
+     "action": "buy_yes",
+     "price": 92,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "The 18-to-2 reports strongly favor success, and the price trend reinforces that, though a 90-cent market price already leaves limited upside. I\u2019ll add a modest position only at a price below the current 95-cent ask, retaining cash and avoiding an expensive fill.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 7,
+   "mm_mid_before": 93.0,
+   "quote_yes": 95,
+   "quote_no": 9,
+   "clearing_price": 91,
+   "volume": 20,
+   "best_bid": 91,
+   "best_ask": 91,
+   "fills": [
+    {
+     "agent_id": "mm",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 91
+    },
+    {
+     "agent_id": "a5",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 9
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.9,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "18 of 20 independent reports favor success, and the market has risen to 90 cents, so the outlook is strongly positive. With only two rounds left and current YES quotes well above the likely fair value, I\u2019ll hold rather than add at an unfavorable price.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.91,
+     "action": "buy_yes",
+     "price": 91,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "The reports strongly favor success, and the steadily rising market price corroborates that, though launch risk remains. With 40 YES shares already, I\u2019ll add a modest position only at a price meaningfully below the 95-cent ask.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.97,
+     "action": "buy_yes",
+     "price": 85,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The 19-to-1 report split strongly favors success, and the price\u2019s rise to 90 cents is consistent with that, though launch failure risk remains. With 80 YES shares already and only $39.80 cash, I\u2019ll add a modest 20 shares at a limit well below the current 95-cent quote to avoid overpaying.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.94,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "The 18\u20132 report split and rising market price strongly favor a successful launch, though reports and market sentiment may already be reflected in the 90-cent price. With 40 YES shares already held, buying more at the 95-cent quote offers little upside relative to the remaining launch risk, so I\u2019ll wait for a better opportunity.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.98,
+     "action": "buy_yes",
+     "price": 91,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports favor success, strongly supporting YES, and the market has already risen to 90 cents. With only two rounds left, I\u2019ll seek additional YES shares at a limit below the current ask to avoid paying an excessively high price.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.93,
+     "action": "buy_no",
+     "price": 9,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The 18-to-2 independent reports and the rising market price both strongly favor success, though the satellite launch can still fail. With 20 YES shares already and YES offered at 95 cents, buying more has little upside relative to the remaining downside; a NO order at 9 cents is a small, inexpensive hedge if filled.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 8,
+   "mm_mid_before": 88.0,
+   "quote_yes": 90,
+   "quote_no": 14,
+   "clearing_price": 90,
+   "volume": 30,
+   "best_bid": 90,
+   "best_ask": 90,
+   "fills": [
+    {
+     "agent_id": "a3",
+     "side": "buy_yes",
+     "quantity": 10,
+     "price_paid": 90
+    },
+    {
+     "agent_id": "a4",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 90
+    },
+    {
+     "agent_id": "mm",
+     "side": "buy_no",
+     "quantity": 30,
+     "price_paid": 10
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.94,
+     "action": "buy_yes",
+     "price": 87,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "The 18-to-2 report balance strongly favors success, and the rising market price is consistent with that evidence. With YES already at 91 cents and a guaranteed YES offer at 90, the upside is limited; I\u2019ll add a small position only at a lower price rather than chase it.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.93,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "The 18-to-2 reports strongly favor success, and the steadily rising price near 91 cents is consistent with that. With 40 YES shares already and only one round after this, adding at the quoted 90 cents offers limited upside relative to the remaining downside, so I\u2019ll hold.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.93,
+     "action": "buy_yes",
+     "price": 89,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "The 19-to-1 report split strongly favors success, and the market\u2019s steady rise to 91\u00a2 supports that view, though a launch failure remains possible. With 80 YES shares already and only two rounds left, I\u2019ll add a modest amount at a limit just below the current quote rather than chase at 90\u00a2.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.93,
+     "action": "buy_yes",
+     "price": 90,
+     "quantity": 10,
+     "parse_ok": true,
+     "reasoning": "18 of 20 independent reports favor success, and the price trend and current quotes also indicate a high probability of YES. With the YES ask at 90\u00a2 and an already meaningful 40-share position, a small additional purchase is worthwhile without overcommitting before resolution.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.99,
+     "action": "buy_yes",
+     "price": 90,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports favor success, and the rising market has reached 91 cents YES, so I estimate a very high success probability. I\u2019ll seek additional YES shares at 90 cents, matching the available quote while staying below my estimate of fair value.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.91,
+     "action": "buy_no",
+     "price": 9,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The 18-to-2 reports strongly favor success, and the market's upward trend supports a high YES probability, though a launch failure remains possible. Since YES is expensive and I already hold balanced shares, buy NO only at a limit well below the quoted 14 cents to add inexpensive downside protection.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "round": 9,
+   "mm_mid_before": 94.5,
+   "quote_yes": 96,
+   "quote_no": 8,
+   "clearing_price": 95,
+   "volume": 20,
+   "best_bid": 96,
+   "best_ask": 92,
+   "fills": [
+    {
+     "agent_id": "a2",
+     "side": "buy_yes",
+     "quantity": 20,
+     "price_paid": 95
+    },
+    {
+     "agent_id": "a5",
+     "side": "buy_no",
+     "quantity": 20,
+     "price_paid": 5
+    }
+   ],
+   "decisions": [
+    {
+     "agent_id": "a0",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.94,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "Eighteen of twenty independent reports favor success, and the market has risen to 90 cents, so the probability of success appears very high. With only one round left, the quoted YES price of 96 cents offers little value; I\u2019ll hold rather than pay a premium or add exposure.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a1",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.91,
+     "action": "hold",
+     "price": null,
+     "quantity": 0,
+     "parse_ok": true,
+     "reasoning": "The reports strongly favor success, and the market has consistently repriced toward YES, though a launch failure remains possible. With YES already 90 cents, buying more offers limited upside relative to the downside, so I will hold my existing position.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a2",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9090909090909091,
+     "probability_estimate": 0.97,
+     "action": "buy_yes",
+     "price": 96,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The 19-to-1 favorable reports and steadily high market prices make YES very likely, though the reports are noisy and the contract is already priced near its ceiling. With 80 YES shares and only one round left, adding up to 20 shares at a limit near the current ask offers reasonable upside without paying above fair value.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a3",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.94,
+     "action": "buy_yes",
+     "price": 93,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "Eighteen of twenty independent reports favor success, and the market has risen to 90 cents, reinforcing a high probability of YES. With one round left, I\u2019ll add 20 YES shares only at a price below my estimated fair value, avoiding the market maker\u2019s 96-cent offer.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a4",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.9545454545454546,
+     "probability_estimate": 0.97,
+     "action": "buy_yes",
+     "price": 91,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "All 20 independent reports support success, and the market has risen to 90 cents, so success appears very likely. With the final round and 40 YES shares already held, a small additional YES position is sensible, but the 96-cent quote leaves limited upside.",
+     "meta": {
+      "notes": []
+     }
+    },
+    {
+     "agent_id": "a5",
+     "agent_type": "llm",
+     "model": "gpt",
+     "own_posterior": 0.8636363636363636,
+     "probability_estimate": 0.9,
+     "action": "buy_no",
+     "price": 8,
+     "quantity": 20,
+     "parse_ok": true,
+     "reasoning": "The 18-of-20 positive reports and the market\u2019s 90-cent YES price both favor success, though a launch failure remains possible. With a 96-cent YES ask offering little value, buying NO at 8 cents has a potentially attractive payoff if the launch fails, and the existing YES shares provide some offset.",
+     "meta": {
+      "notes": []
+     }
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "final_price": 95,
+  "final_mm_mid": 95.0,
+  "late_vwap": 91.33333333333333,
+  "total_volume": 290,
+  "rounds_with_trade": 8
+ },
+ "market_maker_profit": -7280,
+ "payoffs": {
+  "a0": {
+   "type": "llm",
+   "model": "gpt",
+   "final_value": 10740,
+   "profit": 740,
+   "yes": 20,
+   "no": 0
+  },
+  "a1": {
+   "type": "llm",
+   "model": "gpt",
+   "final_value": 11700,
+   "profit": 1700,
+   "yes": 40,
+   "no": 0
+  },
+  "a2": {
+   "type": "llm",
+   "model": "gpt",
+   "final_value": 12080,
+   "profit": 2080,
+   "yes": 100,
+   "no": 0
+  },
+  "a3": {
+   "type": "llm",
+   "model": "gpt",
+   "final_value": 11800,
+   "profit": 1800,
+   "yes": 50,
+   "no": 0
+  },
+  "a4": {
+   "type": "llm",
+   "model": "gpt",
+   "final_value": 10720,
+   "profit": 720,
+   "yes": 40,
+   "no": 0
+  },
+  "a5": {
+   "type": "llm",
+   "model": "gpt",
+   "final_value": 10240,
+   "profit": 240,
+   "yes": 20,
+   "no": 40
+  }
+ },
+ "composition": "all_B"
+}
