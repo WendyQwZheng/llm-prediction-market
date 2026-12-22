@@ -1,7 +1,5 @@
 # Do LLM Traders Share Human Biases? A Prediction-Market Simulation
 
-**Author:** Qiwen Zheng · University of Michigan · MFAMS project
-
 ## TL;DR
 
 Real prediction markets such as Kalshi show a well-documented human bias: traders overpay for long shots and for "YES". This project builds a small prediction market, fills it with LLM traders whose correct answer is known exactly, and asks three questions:
