@@ -1,7 +1,5 @@
 # Do LLM Traders Share Human Biases? A Prediction-Market Simulation
 
-## TL;DR
-
 Real prediction markets such as Kalshi show a well-documented human bias: traders overpay for long shots and for "YES". This project builds a small prediction market, fills it with LLM traders whose correct answer is known exactly, and asks three questions:
 
 1. **Long-shot bias:** do LLM crowds overprice unlikely events and underprice likely ones?
